@@ -106,7 +106,7 @@ export const SpinBar: React.FC<{ fill: number; share: number; lock?: number; opa
   );
 };
 /** Dòng "BẢN NHÁP NỘI BỘ": chỉ tắt khi người dùng yêu cầu. */
-const DRAFT = true;
+const DRAFT = false;
 export const Foot: React.FC<{ sim?: boolean; children?: string }> = ({ sim, children }) => (
   <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
     <T x={56} y={H - 34} size={24} weight={600} color={C.chalkDim} halo>{children ?? (sim ? 'Mô phỏng minh họa, dáng người lấy từ video' : 'Tư liệu trận đấu: FIFA TV')}</T>

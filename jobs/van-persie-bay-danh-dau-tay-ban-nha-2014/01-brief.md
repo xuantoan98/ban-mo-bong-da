@@ -12,7 +12,7 @@
 
 | Khung | Cảnh |
 |---|---|
-| 0-89 | Cận mặt Van Persie |
+| 0-89 | Cận mặt Van Persie, **trận Brazil - Hà Lan** (cờ Brazil trên áo), không phải trận Tây Ban Nha |
 | 90-316 | Góc rộng, tốc độ thật. 164-165 Blind chạm bóng; 240 đầu chạm bóng; 241-243 rời cỏ; khoảng 272-278 bóng qua vạch và chạm lưới |
 | 320-485 | Ăn mừng, đập tay với Van Gaal |
 | 495-645 | Góc rộng thứ hai, cao hơn, thấy trọn vòng cấm |

@@ -4,7 +4,7 @@ Mọi hình trong thumbnail lấy từ footage FIFA TV người dùng gửi (ch�
 
 | Phần | Khung |
 |---|---|
-| Chân dung Van Persie, đúng áo của trận | 24. Tách nền bằng `tach-nen.py`, chỉ nâng sáng và bớt ám xanh, không sửa khuôn mặt |
+| Chân dung Van Persie: đúng mẫu áo, nhưng quay ở trận Brazil - Hà Lan cùng World Cup 2014 (cờ Brazil trên ngực áo) | 26. Tách nền bằng `tach-nen.py`, chỉ nâng sáng, tăng nét và bớt ám xanh, không sửa khuôn mặt |
 | Nền | 250, đường bóng chiếu từ `remotion/geo.json` |
 | Ảnh tròn | 700 |
 | Casillas mờ ở mép phải | 745 |
