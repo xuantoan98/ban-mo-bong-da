@@ -4,13 +4,14 @@ Bộ công cụ và kịch bản để làm loạt video YouTube 16:9 **"Giải 
 
 Hình được dựng bằng [Remotion](https://www.remotion.dev/) (React), giọng đọc từ VieNeu, nhạc và hiệu ứng tự tổng hợp bằng mã, ghép bằng `ffmpeg`.
 
-> "Bàn mổ bóng đá" là tên thư mục. Tên kênh chưa chốt; trong video tạm xưng "chúng tôi".
+> Tên kênh là **Giải Phẫu Bàn Thắng**. "Bàn mổ bóng đá" là tên thư mục dự án.
 
 ## Các video
 
 | Job | Câu hỏi | Trạng thái |
 |---|---|---|
-| [`ronaldo-xe-dap-chong-nguoc-juventus-2018`](jobs/ronaldo-xe-dap-chong-nguoc-juventus-2018/01-brief.md) | Không có điểm tựa, sao vẫn tung được cú sút mạnh? | Video mẫu đã duyệt, dài 4:31. Còn là bản nháp nội bộ vì footage chưa có giấy phép |
+| [`ronaldo-xe-dap-chong-nguoc-juventus-2018`](jobs/ronaldo-xe-dap-chong-nguoc-juventus-2018/01-brief.md) | Không có điểm tựa, sao vẫn tung được cú sút mạnh? | Video mẫu, bản 10 phút 4 giây (thêm số đo từ footage). Footage chưa có giấy phép |
+| [`wayne-rooney-hai-cai-lech-manchester-city-2011`](jobs/wayne-rooney-hai-cai-lech-manchester-city-2011/01-brief.md) | Hai cái lệch, sao cộng lại thành bàn thắng đẹp nhất? | Đã dựng xong, 10 phút 7 giây. Footage chưa có giấy phép |
 | [`cu-sut-phat-roberto-carlos-1997`](jobs/cu-sut-phat-roberto-carlos-1997/README.md) | Thứ gì đã kéo quả bóng quay lại? | Bản thử đầu tiên, dựng hoàn toàn bằng 2D/3D. Hướng này không còn dùng |
 
 Không xóa hay đổi tên hai job này: job mới chép khung từ job Ronaldo và dùng thành phần vẽ của job Roberto Carlos.
@@ -78,11 +79,13 @@ Chi tiết từng bước và những chỗ phải chỉnh theo footage: [`produ
 |---|---|
 | [`docs/dinh-huong.md`](docs/dinh-huong.md) | Nguyên tắc sáng tạo gốc: format, giọng văn, nhịp, chú thích, trung thực |
 | [`.claude/skills/goal-anatomy/`](.claude/skills/goal-anatomy/SKILL.md) | Quy trình, gu viết đã duyệt, script tạo job và ghép video |
+| [`.claude/skills/goal-thumbnail/`](.claude/skills/goal-thumbnail/SKILL.md) | Làm thumbnail theo bố cục đã duyệt |
 | `jobs/<slug>/research/` | Nguồn, bảng kiểm chứng, mô hình tính |
 | `jobs/<slug>/script/` | Lời dẫn |
 | `jobs/<slug>/audio/` | Script tạo giọng |
 | `jobs/<slug>/remotion/` | Cảnh, dữ liệu đo từ footage, nhạc, hiệu ứng |
 | `public/jobs/<slug>/` | Khung hình và âm thanh để render (không có trong git) |
+| `brand/` | Avatar, banner kênh và mã vẽ ra chúng |
 | `src/fonts.ts`, `public/fonts/` | Font Noto Sans và Sriracha |
 | [`CLAUDE.md`](CLAUDE.md) | Quy tắc cho Claude Code |
 

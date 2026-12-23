@@ -55,7 +55,7 @@ export const Whip: React.FC = () => {
     <Screen>{bend > 0 && <g opacity={bend}><path d={line([H, K, A])} fill="none" stroke={C.chalk} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" /><path d={line(arc)} fill="none" stroke={C.force} strokeWidth={9} /><circle cx={K[0]} cy={K[1]} r={13} fill={C.chalk} /></g>}
       <Tag x={K[0]} y={K[1]} dx={-300} dy={200} s={late ? 0 : f - mid(c43, 0.76)} text="GỐI GẬP" size={58} color={C.right} ring={32} />
       <Plate x={1500} y={880} s={late && f < cut ? f - mid(c47, 0.38) : 0} text="Cẳng chân bung ra" size={50} color={C.right} /></Screen>
-    <Foot />{!late && <Chapter f={f} n={4} text="Cú quất" />}
+    <Foot />{!late && <Chapter f={f} n={7} text="Cú quất" />}
   </>;
 };
 export const WhipAudio: React.FC = () => <><Voice cues={WHIP.cues} /><Sfx at={2} name="whoosh" volume={0.35} /><Sfx at={mid(c43, 0.42)} name="hit" volume={0.5} /><Sfx at={mid(c43, 0.76)} name="stamp" volume={0.45} /><Sfx at={c45.from} name="tick" volume={0.4} /><Sfx at={mid(c46, 0.62)} name="stamp" volume={0.5} /><Sfx at={mid(c47, 0.3)} name="whoosh" volume={0.5} /><Sfx at={mid(c47, 0.78) + 16} name="kick" volume={0.7} />{[0, 0.3, 0.62].map((k) => <Sfx key={k} at={mid(c48, k)} name={k > 0.5 ? 'hit' : 'tick'} volume={0.5} />)}</>;

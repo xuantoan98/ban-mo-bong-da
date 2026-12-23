@@ -27,6 +27,14 @@ Một người mê bóng đá, giỏi văn và hiểu vật lý, ngồi cạnh b
 
 **Dấu phẩy là công cụ diễn đọc.** Đặt phẩy trước điều muốn nhấn, kể cả khi ngữ pháp không cần: "Và Ronaldo thì, đang chạy lùi." Từ cần nhấn để cuối câu.
 
+## Biệt danh
+
+Người dùng muốn tận dụng biệt danh để kịch bản hấp dẫn. Tìm biệt danh của cầu thủ, đội bóng, huấn luyện viên, có nguồn, rồi dùng làm mạch truyện chứ không chỉ để thay tên:
+
+- Giới thiệu một lần ở lời dẫn kèm tính cách nhân vật ("Gã chằn tinh to lớn, vụng về, nhưng cuối phim, lại luôn là người hùng"), gọi lại ở các cú lật, trả lại ở kết ("Rồi cuối phim, gã thành người hùng").
+- Biệt danh chế giễu ngoại hình thì lái sang phẩm chất của nhân vật, không đùa về khuôn mặt hay thân hình.
+- Xen kẽ với tên thật và "anh"; câu nào cũng gọi biệt danh thì nhàm.
+
 ## Hook
 
 Người dùng đã bỏ bản mở "Quả bóng được treo lên, chậm rãi, như một câu hỏi bỏ ngỏ giữa vòng cấm". Câu đẹp nhưng chậm và không có cú giật. Bài học: **trau chuốt để dành cho phần giải phẫu; năm giây đầu cần cảm xúc.**
@@ -42,7 +50,7 @@ Mạch đã duyệt:
 | 5. Điều vô lý | "Nhìn xuống dưới lưng anh mà xem. Không có gì cả." | Bằng chứng trước, câu hỏi sau |
 | 6. Câu hỏi trọng tâm | "Vậy một người đang lơ lửng giữa trời, thì đạp vào đâu...?" | Thứ giữ người xem tới cuối |
 | 7. Lật câu 1 | "Không hành tinh nào cả. Anh dùng đúng thứ vật lý của trái đất này." | Tự phản bác lời thốt lên |
-| 8. Lời mời | "Hãy cùng <tên kênh>, đưa siêu phẩm này lên bàn giải phẫu nhé." | Mở loạt video |
+| 8. Lời mời | "Hãy cùng Giải Phẫu Bàn Thắng, đưa siêu phẩm này lên bàn mổ nhé." | Mở loạt video |
 
 - Giữ mạch, **đổi câu 1 và câu 7 theo từng bàn thắng**. "Hành tinh nào" đã dùng rồi, lặp lại là thành khuôn.
 - Câu 1 phải cài được cú lật ở câu 7. Nghĩ hai câu này cùng lúc.
@@ -55,6 +63,12 @@ Mạch đã duyệt:
 
 - Mỗi lớp trả lời câu hỏi trước và mở câu hỏi sau. Đọc riêng câu cuối của từng lớp phải thấy một chuỗi câu hỏi kéo nhau.
 - Mỗi lớp có một **vật đời thường** để cầm được nguyên lý: ghế xoay, cây kéo, sợi roi, cây gậy.
+- Số lẻ viết và đọc đủ chữ "phẩy", khớp với số trên hình: 1,6 giây là "một phẩy sáu giây", 0,12 giây là "không phẩy mười hai giây". Không nói tắt "một giây sáu".
+- **Hễ có mốc thời gian là phải trả lời "ít hay nhiều?" bằng toán học, vật lý** (yêu cầu của người dùng). Đọc con số, im một nhịp, hỏi, rồi đổi nó thành thứ cảm được, và cuối cùng quay về chính cầu thủ: trong ngần ấy thời gian anh phải làm những gì. Mẫu ở video Rooney 2011:
+  - 1,6 giây: quả bóng thả từ nóc nhà bốn tầng vừa chạm đất (½gt²); Usain Bolt chưa qua nổi mười mét; còn Gã Shrek phải đọc bóng, đổi ý, xoay người, bay lên.
+  - 0,4 giây: cỡ một cái chớp mắt.
+  - 0,12 giây: chia quãng đường bàn chân đi được, ra tốc độ, rồi so với Bolt.
+  - Mỗi mốc chỉ cần một, hai phép so sánh, mỗi phép một cảnh vẽ đúng tỉ lệ và đúng thời gian thật. Số so sánh cũng phải có nguồn.
 - Con số đi kèm thứ so sánh được: "lệch đi mười lăm xăng-ti-mét. Mà từ tâm quả bóng ra tới vỏ, chỉ có mười một."
 - Số nào là mô hình thì nói ngay trong câu: "Theo mô hình của chúng tôi...", "Giả sử..."
 - Trước câu trả lời quan trọng, để người xem đoán và im khoảng 1,2 giây.
@@ -72,12 +86,23 @@ Mạch đã duyệt:
 ## Tránh
 
 - Mở đầu bằng tả cảnh, ngày tháng hay tiểu sử.
-- Sáo ngữ: "không thể tin nổi", "đi vào lịch sử", "vũ điệu sân cỏ". "Siêu phẩm" chỉ dùng ở lời mời.
+- Sáo ngữ (trừ câu do chính người dùng chọn, như câu mở của video Rooney): "không thể tin nổi", "đi vào lịch sử", "vũ điệu sân cỏ". "Siêu phẩm" chỉ dùng ở lời mời.
 - "Như chúng ta đã biết", "theo định luật", "có thể bạn chưa biết".
 - Câu chung chung giả vờ bí ẩn. "Theo một cách ít ai để ý" là mắt xích yếu nhất của hook mẫu; nói được điều cụ thể thì nói.
 - Phiên âm tên riêng kiểu "Rô-nan-đô".
 
+## Đo sân từ footage (nguồn chất liệu để đủ 10 phút)
+
+Vạch sân và khung thành có kích thước theo luật, nên từ khung hình toàn cảnh tính ngược được vị trí máy quay, rồi tính ra mét. Làm mẫu: `jobs/wayne-rooney-hai-cai-lech-manchester-city-2011/research/` (`camera.py`, `flight.py`, `geo.py`) và `remotion/geo.ts` để vẽ số đo lên đúng mặt sân trong hình.
+
+Mỗi lớp trả lời một câu hỏi do lớp trước để lại, ví dụ: bóng đi bao xa, nhanh cỡ nào; người kèm cách mấy mét, lúc đầu và lúc cuối; cơ hội chạm bóng dài bao lâu; bóng rẽ góc nào, chân chịu lực bao nhiêu; thủ môn cần gì để cản được; người sút trả giá thế nào.
+
+- Số đo từ hình truyền hình chỉ là ước tính: làm tròn, nói "chừng", "hơn", "gần", và ghi dưới hình rằng có thể lệch.
+- Cảnh nào không dùng số đo từ pha bóng này thì bỏ.
+
 ## Kiểm tra trước khi tạo giọng
+
+- [ ] Tổng thời lượng dự kiến của cả năm phần đạt ít nhất 10 phút (nên dự toán dư 20 giây), gồm lời, khoảng nghỉ và cảnh không lời. Đo lại theo giọng thật sau khi áp tốc độ.
 
 - [ ] Che hình, đọc thành tiếng: chỗ nào vấp, chỗ nào chán?
 - [ ] Hook có cảm xúc, có cú lật, có câu hỏi, chưa lộ đáp án?

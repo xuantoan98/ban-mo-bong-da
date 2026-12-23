@@ -22,7 +22,7 @@ const Chair: React.FC<{ body: number; arms: number }> = ({ body, arms }) => (
 );
 export const Paradox: React.FC = () => {
   const f = useCurrentFrame();
-  const ch = <Chapter f={f} n={2} text="Nghịch lý giữa trời" />;
+  const ch = <Chapter f={f} n={5} text="Nghịch lý giữa trời" />;
   const note = <T x={56} y={1046} size={24} weight={600} color={C.chalkDim}>Mô phỏng minh họa</T>;
   if (f < b24.from - 8) {
     const y = 14 * Math.sin(f / 16), cam: Cam = { x: hipAt(347)[0], y: hipAt(347)[1] + y / 2, z: 1.75 + f / 900 };

@@ -14,6 +14,9 @@ Kiểm tra trước khi viết: điền được câu "Vì sao ... mà lại ...
 
 ## 2. Format
 
+Mỗi kịch bản phải đủ **ít nhất 10 phút** khi dựng thành video hoàn chỉnh, gồm lời đọc, khoảng nghỉ và các đoạn chiếu pha bóng. Lập dự toán theo từng phần trước khi viết. Đo lại sau khi tạo giọng và kiểm tra bản xuất dài từ 600 giây trở lên. Nếu thiếu thời lượng, đo thêm từ chính footage (khoảng cách, tốc độ, góc, thời gian) rồi giải thích số đo đó. Câu chuyện và mạch phân tích luôn bám sát pha bóng: không lan man, không kể tiểu sử, không lặp cảnh để kéo dài.
+
+
 | Phần | Hình ảnh | Nhiệm vụ của lời |
 |---|---|---|
 | 1. Hook | Chiếu trọn bàn thắng kèm ăn mừng, rồi tua lại và dừng ở khoảnh khắc vô lý nhất | Thốt lên một câu cảm xúc, bẻ lái, gieo một câu hỏi cụ thể, chưa trả lời |
@@ -48,6 +51,10 @@ Trau chuốt nằm ở **hình ảnh đúng và nhịp câu đẹp**, không n�
 > Phẳng: Ronaldo bật lên rất cao và thực hiện cú xe đạp chổng ngược tuyệt đẹp.
 >
 > Trau chuốt: Anh quay lưng lại với khung thành. Rồi quay lưng lại, với cả mặt đất.
+
+**Hai cách làm người dùng yêu cầu áp dụng cho mọi video**
+- Mỗi mốc thời gian phải được đổi thành cảm giác bằng toán học, vật lý, rồi đặt vào chính cầu thủ: 1,6 giây là ít hay nhiều, đủ để làm gì?
+- Dùng biệt danh của cầu thủ làm mạch kể chuyện. Cách làm và ví dụ: `references/writing.md` của skill.
 
 ## 4. Nhịp điệu và điểm nhấn
 

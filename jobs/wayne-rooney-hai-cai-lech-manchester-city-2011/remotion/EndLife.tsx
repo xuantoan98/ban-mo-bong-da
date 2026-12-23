@@ -1,0 +1,54 @@
+import React from 'react';
+import { useCurrentFrame } from 'remotion';
+import { Ball, T } from '../../cu-sut-phat-roberto-carlos-1997/remotion/field';
+import { Plate, Tag, popAt } from '../../cu-sut-phat-roberto-carlos-1997/remotion/ui';
+import { prog } from '../../cu-sut-phat-roberto-carlos-1997/remotion/theme';
+import { C, Figure, Foot, Footage, Glow, Quote, Screen, Sfx, Studio, Trail, Voice, at, ballAt, camT, circle, fit, hipAt, kf, mid, smooth, toScreen, type P2 } from './kit';
+import { GlowBox } from '../../cu-sut-phat-roberto-carlos-1997/remotion/ui';
+import { Goal } from './Hook';
+import { Pair } from './Pair';
+import { END, LIFE } from './timeline';
+
+const [g1, g2, gx, g3, g4, gs, g5, g6, g7, g8, g9] = END.cues;
+const STEPS: [string, number, string][] = [['Bóng chậm lại', 0, C.left], ['Chân đứng hóa chân sút', 0.29, C.right], ['Bàn chân có lẽ không gập', 0.5, C.right], ['Hart hết giờ', 0.83, C.force]];
+export const End: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f < g2.from - 6) return <><Pair a={f + 4} b={f - mid(g1, 0.3)} q={f - mid(g1, 0.78)} /><Foot /></>;
+  if (f >= gx.from - 6 && f < g3.from - 6) return <><Footage n={kf(f, [[gx.from - 6, 58], [g3.from, 66]])} cam={fit({ x: 1000, y: 420, z: 1.5 })} dim={0.8} /><Screen><T x={960} y={220} size={58} weight={900} anchor="middle" color={C.left}>BỎ CÁI LỆCH THỨ NHẤT</T>{([['1,6 giây', 0.22], ['Khoảng trống', 0.4], ['Cú ngả người', 0.55]] as const).map(([w, k], i) => { const s = f - mid(gx, k); return <g key={w}><T x={960} y={390 + i * 130} size={78} weight={900} anchor="middle" color={s > 0 ? C.chalkDim : C.chalk}>{w}</T><line x1={650} x2={650 + 620 * prog(s, 0, 10)} y1={364 + i * 130} y2={364 + i * 130} stroke={C.force} strokeWidth={12} opacity={s > 0 ? 1 : 0} /></g>; })}<Plate x={960} y={840} s={f - mid(gx, 0.76)} text="Còn lại: một pha đánh đầu" size={60} color={C.chalk} /></Screen><Foot /></>;
+  if (f < gx.from - 6) { const n = kf(f, [[g2.from - 6, 35], [gx.from, 70]]), z = 1.45; return <><Footage n={n} cam={fit({ x: 1040, y: 380, z })} dim={0.5}><Trail a={35} n={n} z={z} /></Footage><Screen><Plate x={620} y={890} s={f - mid(g2, 0.55)} text="CHO ANH THỜI GIAN" size={84} /></Screen><Foot /></>; }
+  if (f < g4.from - 6) { const z = smooth(f, g3.from, g4.from, 1.6, 1.9), n = f < mid(g3, 0.5) ? 461 : 462, o = at(n); return <><Footage n={n} cam={fit({ x: 1190, y: 620, z })} dim={0.72} keep={[o.body, circle(ballAt(n), 46)]}><Glow pts={o.right} s={f - g3.from} z={z} color={C.right} /></Footage><Screen><Plate x={1400} y={420} s={f - mid(g3, 0.62)} text="CHƯA BAO GIỜ LÀ LỆCH" sub="có lẽ" size={62} color={C.right} /></Screen><Foot /></>; }
+  if (f >= gs.from - 6 && f < g5.from - 6) { const n = kf(f, [[gs.from - 6, 42], [mid(gs, 0.36), 56], [mid(gs, 0.56), 68], [mid(gs, 0.8), 75], [gs.next - 6, 87]]), z = 1.7; return <><Footage n={n} cam={fit({ x: kf(n, [[42, 860], [75, 900], [87, 1050]]), y: 390, z })}><Trail a={42} n={n} z={z} /></Footage><Foot /></>; }
+  if (f < gs.from - 6) {
+    const cur = STEPS.reduce((a, s, i) => (f >= mid(g4, s[1]) ? i : a), 0), n = kf(f, [[g4.from - 6, 451], [mid(g4, 0.29), 456], [mid(g4, 0.5), 460], [mid(g4, 0.83), 462], [gs.from, 468]]), z = 1.3, o = at(n);
+    return <><Footage n={n} cam={fit({ x: hipAt(n)[0] + 330, y: 620, z })} dim={0.5} keep={n < 462.5 && n >= 453 ? [o.body] : []}>{n >= 453 && n < 465 && <Glow pts={o.right} s={cur > 0 ? 40 : 0} z={z} color={C.right} light={false} />}</Footage><Screen>{STEPS.map(([t, k, c], i) => { const s = f - mid(g4, k); return s > 0 ? <g key={i} transform={`translate(${1230 + 40 * (1 - popAt(s))} ${290 + i * 130})`} opacity={i === cur ? 1 : 0.65}><rect x={-30} y={-58} width={640} height={96} rx={12} fill={C.night} opacity={0.86} /><rect x={-30} y={-58} width={12} height={96} fill={c} /><T x={8} y={8} size={50} weight={900} color={c}>{String(i + 1)}</T><T x={62} y={5} size={40} weight={700}>{t}</T></g> : null; })}</Screen><Foot /></>;
+  }
+  if (f < g6.from - 6) {
+    const cards: [string, string[], string, number][] = [['ĐẾM TỪ KHUNG HÌNH', ['Thời gian, khoảng cách, tốc độ', 'Có thể lệch một, hai khung'], C.left, 0.12], ['CÓ NGUỒN', ['Rooney: Sky, Evening Standard', 'Bàn chân: Shinkai, Ishii, Linthorne'], C.right, 0.42], ['CHƯA AI ĐO', ['Cú ngả người này', 'Bóng trúng giày hay ống chân'], C.force, 0.72]];
+    return <><Footage n={280} cam={fit({ x: 960, y: 560, z: smooth(f, g5.from, g5.to, 1.05, 1.16) })} dim={0.88} /><Screen>{cards.map(([t, ls, c, k], i) => { const s = f - mid(g5, k), x = 70 + i * 600; return s > 0 ? <g key={i} opacity={prog(s, 0, 8)}><GlowBox x={x} y={390} w={580} h={270} s={s} color={c} /><T x={x + 290} y={462} size={40} weight={900} color={c} anchor="middle">{t}</T>{ls.map((l, j) => <T key={j} x={x + 290} y={540 + j * 58} size={29} weight={600} anchor="middle">{l}</T>)}</g> : null; })}</Screen><Foot /></>;
+  }
+  if (f < g7.from) { const z = smooth(f, g6.from, g7.from, 2.6, 1.6), n = 35, cam = fit({ x: 1330, y: 560, z }), b = toScreen(cam, ballAt(n)); return <><Footage n={n} cam={cam} dim={0.45 * (1 - prog(f, g7.from - 12, g7.from))} /><Screen><circle cx={b[0]} cy={b[1]} r={54} fill="none" stroke={C.left} strokeWidth={9} /><Tag x={b[0]} y={b[1]} dx={-290} dy={-170} s={f - mid(g6, 0.58)} text="Nhìn quả bóng" size={58} ring={56} out={1 - prog(f, g7.from - 10, g7.from - 2)} /></Screen><Foot /></>; }
+  if (f < g8.from) { const s = f - g7.from; return <><Goal s={s} start={34} wide={100} net={58}>{(n, z) => <Trail a={35} n={Math.min(n, 88)} z={z} out={1 - prog(n, 56, 72)} />}</Goal><Foot /></>; }
+  if (f >= g9.from - 5) return <><Footage n={kf(f, [[g9.from - 5, 455], [mid(g9, 0.6), 459], [END.dur, 463]])} cam={fit({ x: 1020, y: 610, z: smooth(f, g9.from, END.dur, 1.3, 1.6) })} dim={0.15} /><Screen><Plate x={1550} y={900} s={f - mid(g9, 0.8)} text="NGƯỜI HÙNG" size={76} color="#8BE36B" /></Screen><Foot /></>;
+  return <><Footage n={kf(f, [[g8.from, 250], [g9.from, 277]])} cam={fit({ x: 1150, y: 700, z: smooth(f, g8.from, END.dur, 1.5, 1.2) })} dim={0.35} /><Screen><Quote x={420} y={400} w={1080} s={f - mid(g8, 0.62)} lines={['Ông chưa từng thấy', 'bàn thắng nào như thế.']} who="Sir Alex Ferguson, theo lời Rooney kể, Evening Standard, 2022" size={64} /></Screen><Foot /></>;
+};
+export const EndAudio: React.FC = () => <><Voice cues={END.cues} /><Sfx at={2} name="tick" volume={0.45} /><Sfx at={mid(g1, 0.3)} name="tick" volume={0.45} /><Sfx at={mid(g1, 0.78)} name="hit" volume={0.4} /><Sfx at={mid(g2, 0.55)} name="stamp" volume={0.7} /><Sfx at={mid(g3, 0.62)} name="hit" volume={0.8} />{[0.22, 0.4, 0.55].map((k) => <Sfx key={k} at={mid(gx, k)} name="tick" volume={0.45} />)}<Sfx at={mid(gx, 0.76)} name="stamp" volume={0.5} /><Sfx at={mid(gs, 0.8)} name="kick" volume={0.6} />{STEPS.map((s) => <Sfx key={s[1]} at={mid(g4, s[1])} name="tick" volume={0.45} />)}<Sfx at={g6.from} name="whoosh" volume={0.4} /><Sfx at={g7.from + 49} name="kick" volume={0.9} /><Sfx at={g7.from + 63} name="net" volume={0.65} /><Sfx at={g7.from + 65} name="roar" volume={0.6} /></>;
+
+const [, l2, l3, l4, l5, l6] = LIFE.cues;
+/** Tung hứng: ném thấp ba quả, rồi ném cao hơn để giữ được bốn. Mỗi quả bay theo parabol, thời gian bay tỉ lệ căn bậc hai độ cao. */
+const Juggle: React.FC<{ f: number }> = ({ f }) => {
+  const sw = mid(l2, 0.66), hi = f >= sw, N = hi ? 4 : 3, H = hi ? 560 : 200, fly = 32 * Math.sqrt(H / 200), per = fly + 10, L: P2 = [830, 740], R: P2 = [1090, 740], ps = Array.from({ length: N }, (_, i): P2 => { const u = ((f - (hi ? sw : 0)) / per + i / N), k = Math.floor(u), q = u - k, a = (k + i) % 2 ? L : R, b = (k + i) % 2 ? R : L, t = Math.max(0, (q * per - 10) / fly); return t <= 0 ? [a[0] + (a[0] < 960 ? -1 : 1) * 40 * Math.sin((q * per * Math.PI) / 10), a[1] + 14] : [a[0] + (b[0] - a[0]) * t, a[1] - 4 * H * t * (1 - t)]; });
+  const m = 6 * Math.sin(f / 5);
+  return <Studio><g stroke={C.chalk} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" fill="none"><circle cx={960} cy={560} r={58} /><path d={`M960 625V860L890 1010M960 860L1030 1010M960 670L840 ${800 + m}L${L[0]} ${L[1] + 38 + m}M960 670L1080 ${800 - m}L${R[0]} ${R[1] + 38 - m}`} /></g>
+    {ps.map((p, i) => <Ball key={i} x={p[0]} y={p[1]} r={31} turn={f / 10 + i} color={i % 2 ? '#FFFFFF' : '#FFE45C'} />)}
+    <line x1={640} x2={1280} y1={L[1] - H} y2={L[1] - H} stroke={C.left} strokeWidth={4} strokeDasharray="14 12" opacity={0.7} />
+    <Plate x={1500} y={330} s={f - mid(l2, 0.42)} text="Không phải nhanh tay hơn" size={44} color={C.chalk} out={hi ? 0 : 1} /><Plate x={1500} y={330} s={f - mid(l2, 0.8)} text="NÉM CAO HƠN" sub="để có thêm thời gian" size={64} /><T x={56} y={1046} size={24} weight={600} color={C.chalkDim}>Mô phỏng minh họa</T></Studio>;
+};
+export const Life: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f < l3.from - 8) return <Juggle f={f} />;
+  if (f < l5.from - 8) { const n = kf(f, [[l3.from - 8, 449], [l4.from, 455], [mid(l4, 0.5), 457], [l4.to, 461], [l5.from - 8, 465]]), z = smooth(f, l3.from, l5.from, 1.15, 1.6), k = prog(f, l3.from - 8, l5.from); return <><Footage n={n} cam={fit({ x: 960 + 30 * k, y: 540 + 90 * k, z })} /><Foot /></>; }
+  if (f < l6.from - 8) return <><Footage n={461} cam={fit({ x: 1000, y: 610, z: smooth(f, l5.from, l6.from, 1.7, 2) })} dim={0.65} keep={[at(461).body, circle(ballAt(461), 46)]} /><Screen><Plate x={430} y={420} s={f - mid(l5, 0.15)} text="Bàn chân" sub="Gã Shrek" size={78} color={C.right} /><Plate x={1500} y={420} s={f - mid(l5, 0.4)} text="Ống chân" sub="Joe Hart" size={78} color={C.force} /><T x={1480} y={720} size={42} weight={800} anchor="middle" halo opacity={prog(f, mid(l5, 0.66), mid(l5, 0.76))}>Bạn tin ai? Kể ở phần bình luận nhé</T></Screen><Foot /></>;
+  const s = f - l6.from + 8, h = hipAt(462), cam = { x: h[0] + 400, y: h[1] - 90, z: 1.2 + s / 2600 }, by = LIFE.dur, b = ballAt(462);
+  return <Studio opacity={1 - prog(f, by - 14, by - 1)}><g transform={camT(cam)} opacity={prog(s, 0, 14)}><Figure n={462} z={cam.z} /><Ball x={b[0]} y={b[1] - 14} r={38} color="#FFE45C" /></g><rect x={900} y={352} width={10} height={330 * prog(s, 4, 22)} fill={C.left} /><g opacity={prog(s, 8, 22)}><T x={950} y={410} size={40} weight={700} color={C.left}>Mỗi bàn thắng, một bí ẩn</T><T x={946} y={510} size={68} weight={900}>GIẢI PHẪU BÀN THẮNG</T></g><T x={950} y={594} size={42} weight={600} opacity={prog(f, mid(l6, 0.2), mid(l6, 0.35))}>Bạn muốn giải mã bàn thắng nào?</T><T x={950} y={662} size={42} weight={800} color={C.right} opacity={prog(f, mid(l6, 0.78), mid(l6, 0.9))}>Hẹn gặp lại</T></Studio>;
+};
+export const LifeAudio: React.FC = () => <><Voice cues={LIFE.cues} /><Sfx at={2} name="whoosh" volume={0.35} /><Sfx at={mid(l2, 0.66)} name="whoosh" volume={0.5} /><Sfx at={mid(l2, 0.8)} name="stamp" volume={0.45} /><Sfx at={mid(l5, 0.15)} name="tick" volume={0.45} /><Sfx at={mid(l5, 0.4)} name="tick" volume={0.45} /><Sfx at={l6.from - 4} name="hit" volume={0.4} /></>;

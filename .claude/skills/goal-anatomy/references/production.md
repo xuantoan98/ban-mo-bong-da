@@ -32,6 +32,7 @@ Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đ�
 
 - `outline.json` và `ball.json` do scaffold tạo chỉ là dữ liệu tạm một khung hình. Phải đo lại trước khi dùng `Glow`, `Figure`, `ballAt`.
 - Cảnh mẫu để tham khảo cách làm: các file `.tsx` trong job Ronaldo 2018. `T`, `Arrow`, `Plate`, `Tag` lấy từ job `cu-sut-phat-roberto-carlos-1997`. Hai job này phải còn trong dự án.
+- **Hiệu ứng riêng ở câu mở đầu:** khi khung hình dừng, cho một hiệu ứng cuốn quanh người (nửa sau khuất sau lưng, nửa trước vắt qua người), hợp với câu thốt lên, mỗi video một kiểu. Mẫu: `Orbit` (hành tinh, Ronaldo) và `Vortex` (lửa cuộn lên bóng, Rooney) trong `Hook.tsx`. Đặt chữ vào chỗ trống, không che người.
 - Mã câu: hook là `HK01...`, phần sau là `SC001...`. Thêm bớt câu làm đổi mã các câu phía sau trong nhóm; cảnh nên lấy câu theo thứ tự trong `part('LayerA').cues`, không ghi cứng mã.
 
 ## Hình
@@ -48,6 +49,7 @@ Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đ�
 
 - Trúc Ly, tốc độ chung 1.25, nhân với hệ số nhịp. Tốc độ áp một lần bằng `atempo`, không gửi tham số `speed` cho VieNeu.
 - Bọc từ nước ngoài bằng `<en>`; script báo lỗi nếu máy chủ không nhận ra thẻ. Tên Ý, Tây Ban Nha, Bồ Đào Nha hay bị đọc sai theo kiểu Anh: viết lại trong `SAY`, chữ trên hình giữ đúng gốc. Nhờ người dùng nghe kiểm tra tên mới.
+- Câu mở đầu phải có điểm nhấn: đọc rời từng mảnh, mỗi mảnh nhiều lượt, rồi ghép với tempo, độ lớn và khoảng nghỉ riêng ("Trời ơi" kéo dài, nghỉ, gọi tên, nghỉ, câu hỏi). Mẫu: `PIECES` trong `jobs/wayne-rooney-hai-cai-lech-manchester-city-2011/audio/make-voice.mjs`. Hình dừng đúng lúc gọi tên.
 - VieNeu không chạy (`http://127.0.0.1:8787/api/health`) thì báo người dùng bật, không tự khởi động.
 
 ## Nhạc và âm thanh

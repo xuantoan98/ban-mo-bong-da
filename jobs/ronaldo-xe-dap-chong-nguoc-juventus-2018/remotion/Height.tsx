@@ -37,7 +37,7 @@ const Goal: React.FC<{ f: number }> = ({ f }) => {
 };
 export const Height: React.FC = () => {
   const f = useCurrentFrame();
-  const ch = <Chapter f={f} n={1} text="Sao phải lên cao đến thế?" />;
+  const ch = <Chapter f={f} n={2} text="Sao phải lên cao đến thế?" />;
   if (f >= a19.from - 8 && f < a22.from - 8) return <Goal f={f} />;
   if (f >= a22.from - 8) {
     const n = kf(f, [[a22.from - 8, 178], [mid(a22, 0.5), 190]]), hold = prog(f, mid(a22, 0.5), mid(a22, 0.5) + 12), cam = fit({ x: 1130, y: 560, z: smooth(f, a22.from, a22.to, 1.7, 2.1) });

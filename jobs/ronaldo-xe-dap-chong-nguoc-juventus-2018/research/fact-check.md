@@ -55,6 +55,24 @@ F2 = file `YTSave...T8vcb08cHnI...mp4`, 17,8 giây, 1920x1080, 25 hình/giây, c
 Thiếu: Ronaldo trả ngược, Vázquez sút, Buffon cản phá; cảnh khán giả vỗ tay nhìn rõ. Dùng sơ đồ sân cho đoạn đầu.
 F2 cũng tải từ YouTube và có logo UEFA: chưa có giấy phép để đăng.
 
+## 4b. Tự đo từ góc rộng F2, khung 0-58 (`camera.py`, `flight.py`, `geo.py`)
+
+Một máy quay, 11 mốc trên ba khung hình, sai số trung bình khoảng 3 pixel. Kiểm tra chéo: bỏ chấm phạt đền khỏi mốc rồi đoán lại, ra 10,96-11,00 m (luật: 11 m). Bóng trên không cần giả định đường bay nằm trong một mặt phẳng đứng, nên độ cao và tốc độ là **ước tính**.
+
+| Kịch bản nói | Đo được | Độ tin |
+|---|---|---|
+| Từ nhấc bóng tới qua vạch 2,1 s | khung 0 tới 53,6 ở 25 hình/giây = 2,14 s | Cao, sai một khung |
+| Quả tạt dài chừng 18 m, cao khoảng 3,5 m, bay 1,5 s | 15,7-19,5 m; 3,4-3,7 m; 1,50 s | Trung bình; thời gian: cao |
+| Ronaldo cách khung thành chưa tới 6 m, lùi gần 4 m trong khoảng 1 s | 5,6 m rồi 9,5 m, khung 0-24 | Khá |
+| Rời cỏ khoảng 1,3 s, trên không khoảng 0,6 s tới lúc tay chạm cỏ | khung 31-33 và 47 | Cao |
+| Bóng bị chạm ở 2,0-2,3 m, lệch chấm phạt đền chừng 1 m, cách khung thành 11 m | 1,98-2,30 m; (0,9; 11,0) | Trung bình, dưới dải ESPN một chút |
+| Barzagli cách khoảng 4 m; De Sciglio vừa rời cỏ lúc chạm bóng | khung 37-38 | Khá; phần bật nhảy thấy rõ trên hình |
+| Cú sút chừng 12 m trong 0,63 s, trung bình khoảng 65 km/h | 58-72 km/h theo giả định | Trung bình |
+| Quả tạt rơi chậm (7,7 m/s2), cú sút rơi nhanh (14,7 m/s2) | đủ để nói chiều, không đủ để tin chữ số | Thấp: xoáy là **suy luận**, lời đọc nói "nhiều khả năng", "theo phép đo" |
+| Bóng vào sát cột xa, cao chừng 1,2 m; Buffon lùi khoảng 3 m | 1,14-1,22 m; từ -3,1 tới 0,3 m | Khá |
+
+Mô hình thêm: Buffon cần khoảng 23 m/s2 (1,65 m trong 0,38 s từ đứng yên); rơi 1,1 m cho 17 km/h; dừng 0,02 s là giả định, 0,14 s đếm từ khung 47 tới 50,5. Phản xạ 0,25 s đo trên thủ môn đại học và nghiệp dư, không phải Buffon.
+
 ## 5. Cố ý không dùng
 
 - Thời gian treo 0,92 s và các số tương tự trên trang bán hàng: không nguồn.

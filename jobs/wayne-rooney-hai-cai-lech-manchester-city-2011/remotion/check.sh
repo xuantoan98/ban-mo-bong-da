@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/wayne-rooney-hai-cai-lech-manchester-city-2011/remotion/index.ts | grep wayne-rooney-hai-cai-lech-manchester-city-2011

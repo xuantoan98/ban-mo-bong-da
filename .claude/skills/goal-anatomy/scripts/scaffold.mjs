@@ -21,7 +21,7 @@ ${row('Hãy nhìn pha bóng này, và cảm nhận.', 'Nhẹ', '.15', 'Trở v�
 ${row('...', 'Lặng', '8.2', 'Trọn bàn thắng tốc độ thật, bóng trong lưới, ăn mừng')}
 ${row('Khoan. Tua lại. Dừng ở đây.', 'Lặng', '.7', 'Tua ngược, dừng hình')}
 ${row('Chỉ vào điều vô lý, rồi đặt câu hỏi.', 'Nhấn', '.5', 'Bằng chứng của điều vô lý')}
-${row('Hãy cùng chúng tôi, đưa siêu phẩm này lên bàn giải phẫu nhé.', 'Nhẹ', '.5', 'Khung hình thành tấm ảnh trên bàn giải phẫu')}
+${row('Hãy cùng Giải Phẫu Bàn Thắng, đưa siêu phẩm này lên bàn mổ nhé.', 'Nhẹ', '.5', 'Khung hình thành tấm ảnh trên bàn giải phẫu')}
 ]),
 ("2. Lời dẫn", "Câu hỏi đang mở", [
 ${row('Bối cảnh vừa đủ.', 'Nhẹ', '.35')}
@@ -42,9 +42,10 @@ ${row('Trả lời thẳng câu hỏi ở hook.', 'Nhấn', '1.2')}
 ${row('Hẹn gặp lại.', 'Nhẹ', '1.0', 'Màn kết kênh')}
 ]),
 ]
+NEW = {}
 RATE =`;
 write('script/build-script.py', sub(read('script/build-script.py'), [
-  [/S = \[\n[\s\S]*?\n\]\nRATE =/, S],
+  [/S = \[\n[\s\S]*?\n\]\nNEW = .*\nRATE =/, S],
   [/0\.0, 7 {2}#.*/, '0.0, 0  # hook dùng mã HK, phần sau dùng SC: sửa hook không làm lệch các mã sau'],
   [/head = f"""[\s\S]*?- \*\*Thời lượng/, 'head = f"""# Kịch bản: [tên video]\n\n[Bàn thắng, trận, ngày]. Giọng Trúc Ly, tốc độ chung {BASE}.\n\n- **Thời lượng'],
   [/- \*\*Câu hỏi:\*\*.*\n- \*\*Trả lời:\*\*.*/, '- **Câu hỏi:** [điền]\n- **Trả lời:** [điền]'],
@@ -55,13 +56,15 @@ write('remotion/timeline.ts', sub(read('remotion/timeline.ts'), [
   [/const by = .*\n.*\n/, 'export const part = (k: string) => PARTS.find((p) => p.key === k)!;\n'],
 ]));
 write('remotion/kit.tsx', sub(read('remotion/kit.tsx'), [
+  [/\/\*\* Dòng "BẢN NHÁP.*\nconst DRAFT = false;/, '/** Dòng "BẢN NHÁP NỘI BỘ": chỉ tắt khi người dùng yêu cầu. */\nconst DRAFT = true;'],
   ["import ds from './desciglio.json';\n", ''], ['export const DS = ds as unknown as P2[];\n', ''], [', dáng De Sciglio ở khung 357', ''],
   ['/** Mỗi màu một vai: vàng = chân trái, xanh = chân phải, đỏ cam = lực từ mặt đất. */', '/** Mỗi màu một vai suốt video; ghi vai của từng màu vào 01-brief.md. */'],
+  ['/ 12`', '/ 3`'], // số lớp giải phẫu, sửa theo video
   ['type Out =', 'const KEYS = Object.keys(outline).map(Number), FIRST = Math.min(...KEYS), LAST = Math.max(...KEYS); // khoảng khung hình có đường bao\ntype Out ='],
 ]).replaceAll('330, 367', 'FIRST, LAST'));
 write('remotion/make-music.py', sub(read('remotion/make-music.py'), [
   ['DUCK_DB, OPEN_DB =', 'KICK, GOAL = 32, 58  # khung hình tính từ đầu câu HK03: chân chạm bóng, bóng vào lưới. ĐO LẠI theo footage\nSILENT = []         # thêm mã câu cần tắt nhạc sau khi đọc; câu có nhãn "Lặng" tự tắt\nDUCK_DB, OPEN_DB ='],
-  ['"Height":', '"LayerA":'], ['"Paradox":', '"LayerB":'], ['"Leg":', '"LayerC":'], ['MIX[p][i]', 'MIX.get(p, MIX["LayerA"])[i]'],
+  [/,\n +"Cast":[\s\S]*?\)\}\n/, '}\n'], ['"Height":', '"LayerA":'], ['"Paradox":', '"LayerB":'], ['"Leg":', '"LayerC":'], ['MIX[p][i]', 'MIX.get(p, MIX["LayerA"])[i]'],
   ['32 / FPS', 'KICK / FPS'], ['58 / FPS', 'GOAL / FPS'],
   [/\(C\["SC032"\]\[1\][\s\S]*?\]: g\[/, '*[(C[l["id"]][1], C[l["id"]][2]) for l in L if l["id"] in SILENT or (l["beat"] == "Lặng" and l["narration"] and l["id"][:2] != "HK")]]: g['],
 ]));
@@ -106,6 +109,7 @@ export const Root: React.FC = () => <><Composition id="Full" component={Full} {.
 write('01-brief.md', `# Video Brief
 
 - **Bàn thắng:** ${topic}
+- **Thời lượng bắt buộc:** ít nhất 10 phút cho toàn tập, bám sát pha bóng, kiểm tra lại sau khi tạo giọng.
 - **Câu hỏi trọng tâm:** Vì sao ... mà lại ...?
 - **Trả lời ngắn:** [điền]
 - **Điều lần đầu xem hay bỏ lỡ:** [điền]

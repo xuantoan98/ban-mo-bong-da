@@ -10,8 +10,11 @@ jobs/*/assets/*
 !jobs/*/assets/*.md
 !jobs/*/assets/*.csv
 public/jobs/
+jobs/*/thumbnail/*.jpg
+jobs/*/thumbnail/*.png
 
 # File sinh ra, dựng lại được bằng script
 jobs/*/audio/**/*.wav
 jobs/*/render/*.mp4
+jobs/*/render/*.wav
 jobs/*/delivery/*.mp4

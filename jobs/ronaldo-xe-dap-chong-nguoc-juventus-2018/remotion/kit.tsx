@@ -105,10 +105,12 @@ export const SpinBar: React.FC<{ fill: number; share: number; lock?: number; opa
     </g>
   );
 };
+/** Dòng "BẢN NHÁP NỘI BỘ". Tắt theo yêu cầu của người dùng 23/12/2026 để đăng, dù footage chưa có giấy phép. */
+const DRAFT = false;
 export const Foot: React.FC<{ sim?: boolean; children?: string }> = ({ sim, children }) => (
   <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
     <T x={56} y={H - 34} size={24} weight={600} color={C.chalkDim} halo>{children ?? (sim ? 'Mô phỏng minh họa, dáng người lấy từ video' : 'Tư liệu trận đấu: UEFA')}</T>
-    <T x={W - 56} y={H - 34} size={24} weight={800} color={C.force} anchor="end" halo>BẢN NHÁP NỘI BỘ, chưa có giấy phép footage</T>
+    {DRAFT && <T x={W - 56} y={H - 34} size={24} weight={800} color={C.force} anchor="end" halo>BẢN NHÁP NỘI BỘ, chưa có giấy phép footage</T>}
   </svg></AbsoluteFill>
 );
 export const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>{children}</svg></AbsoluteFill>;
@@ -134,7 +136,7 @@ export const ArcArrow: React.FC<{ x: number; y: number; r: number; a: number; b:
 /** Tên phần, hiện vài giây ở góc trên rồi rút đi. */
 export const Chapter: React.FC<{ f: number; n: number; text: string }> = ({ f, n, text }) => {
   const k = prog(f, 4, 16) * (1 - prog(f, 105, 118));
-  return k <= 0 ? null : <Screen><g opacity={k} transform={`translate(${-50 * (1 - k)} 0)`}><rect x={56} y={48} width={10} height={76} fill={C.left} /><T x={86} y={76} size={26} weight={700} color={C.left} halo>{`PHẦN ${n} / 5`}</T><T x={86} y={120} size={42} weight={800} halo>{text}</T></g></Screen>;
+  return k <= 0 ? null : <Screen><g opacity={k} transform={`translate(${-50 * (1 - k)} 0)`}><rect x={56} y={48} width={10} height={76} fill={C.left} /><T x={86} y={76} size={26} weight={700} color={C.left} halo>{`PHẦN ${n} / 12`}</T><T x={86} y={120} size={42} weight={800} halo>{text}</T></g></Screen>;
 };
 export const Scrim: React.FC<{ y: number; h: number; o?: number }> = ({ y, h, o = 0.6 }) => <rect x={0} y={y} width={W} height={h} fill={C.night} opacity={o} />;
 /** Khung hình thu thành tấm ảnh bằng chứng. k = 0 đầy màn, 1 = tấm ảnh. */

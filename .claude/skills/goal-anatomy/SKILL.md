@@ -19,13 +19,15 @@ Mỗi video là một job trong `jobs/<slug>/`, dựng bằng composition Remoti
 
 ## Điều đã chốt với người dùng
 
+- **Mỗi video dài ít nhất 10 phút (600 giây)**, tính theo video hoàn chỉnh, nhưng mọi lớp phân tích phải bám sát pha bóng, không lan man. Thiếu thời lượng thì đo thêm từ footage, xem mục "Đo sân từ footage" trong `references/writing.md`. Kiểm tra khi viết, sau khi có giọng thật và trước khi giao bản cuối. Bản mẫu ngắn hơn chỉ dùng để tham khảo giọng kể và kỹ thuật.
+
 - **Video thực là nhân vật chính.** Mô phỏng chỉ cho thứ camera không thấy. Người dùng đã bỏ hướng dựng lại cả bàn thắng bằng 2D.
 - **Năm phần:** hook → lời dẫn → giải phẫu → kết → liên hệ đời thường.
 - **Hook phải twist mạnh**, mở bằng cảm xúc chứ không mở bằng câu tả cảnh chậm rãi.
 - **Bàn thắng được chiếu trọn**, gồm cả bóng nằm trong lưới và ăn mừng, rồi mới tua lại phân tích.
 - **Có nhạc nền suốt lời kể**, và nhạc bùng nổ ở đoạn chiếu trọn bàn thắng.
 - **Giọng Trúc Ly, tốc độ 1.25.** Từ nước ngoài bọc `<en>...</en>`.
-- **Tên kênh chưa chốt.** Tạm đọc "chúng tôi", và báo người dùng đó là chỗ chờ thay. Không tự đặt tên.
+- **Tên kênh: Giải Phẫu Bàn Thắng** (chốt 23/12/2026). Đọc tên ở câu mời cuối hook; các chỗ khác người kể xưng "chúng tôi" hoặc "tôi".
 
 Người dùng đổi ý về mục nào thì sửa ngay ở skill này, để lần sau không lặp lại điều cũ.
 
@@ -54,4 +56,4 @@ Khi người dùng chỉ góp ý một đoạn, sửa đúng đoạn đó và re
 - **Sự thật:** không bịa con số. Ước tính, giả định và mô hình phải được nói ra trong lời hoặc ghi trên hình. Nguồn mâu thuẫn thì nói là mâu thuẫn.
 - **Tham khảo, không sao chép:** kênh Bàn Mổ Anime là cảm hứng về cách đặt câu hỏi và bóc từng lớp. Không lấy câu chữ, hình ảnh hay nhận diện của họ.
 - **VieNeu** là ứng dụng của người dùng: chỉ gọi khi nó đang chạy, không cài, khởi động hay sửa.
-- **Không commit, không làm thumbnail** khi chưa được yêu cầu.
+- **Không commit, không làm thumbnail** khi chưa được yêu cầu. Khi được yêu cầu làm thumbnail, dùng skill `goal-thumbnail`.

@@ -79,7 +79,7 @@ export const Life: React.FC = () => {
   }
   const s = f - l71.from + 8, cam: Cam = { x: hipAt(357)[0] + 430, y: hipAt(357)[1] - 40, z: 1.45 + s / 2600 }, by = LIFE.dur;
   return <Studio opacity={1 - prog(f, by - 14, by - 1)}><g transform={camT(cam)} opacity={prog(s, 0, 14)}><Figure n={357} z={cam.z} /></g>
-    <rect x={900} y={352} width={10} height={330 * prog(s, 4, 22)} fill={C.left} /><g opacity={prog(s, 8, 22)}><T x={950} y={410} size={40} weight={700} color={C.left}>LOẠT VIDEO</T><T x={946} y={510} size={68} weight={900}>GIẢI PHẪU BÀN THẮNG</T></g>
+    <rect x={900} y={352} width={10} height={330 * prog(s, 4, 22)} fill={C.left} /><g opacity={prog(s, 8, 22)}><T x={950} y={410} size={40} weight={700} color={C.left}>KÊNH</T><T x={946} y={510} size={68} weight={900}>GIẢI PHẪU BÀN THẮNG</T></g>
     <T x={950} y={594} size={42} weight={600} opacity={prog(f, mid(l71, 0.2), mid(l71, 0.35))}>Bạn muốn giải mã bàn thắng nào?</T><T x={950} y={662} size={42} weight={800} color={C.right} opacity={prog(f, mid(l71, 0.78), mid(l71, 0.9))}>Hẹn gặp lại</T></Studio>;
 };
 export const LifeAudio: React.FC = () => <><Voice cues={LIFE.cues} /><Sfx at={2} name="whoosh" volume={0.35} /><Sfx at={mid(l67, 0.24)} name="whoosh" volume={0.4} /><Sfx at={mid(l67, 0.46)} name="whoosh" volume={0.4} /><Sfx at={mid(l67, 0.94)} name="stamp" volume={0.4} /><Sfx at={mid(l69, 0.45)} name="tick" volume={0.35} /><Sfx at={l71.from - 4} name="hit" volume={0.4} /></>;

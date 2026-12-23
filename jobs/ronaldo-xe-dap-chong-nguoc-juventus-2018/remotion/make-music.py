@@ -4,7 +4,7 @@
 Chạy: .venv/bin/python jobs/<slug>/remotion/make-music.py"""
 import json, math, re
 import numpy as np, soundfile as sf
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, oaconvolve, sosfilt
 S = "ronaldo-xe-dap-chong-nguoc-juventus-2018"; SR = 44100; FPS = 30
 DUCK_DB, OPEN_DB = -16.0, -8.5   # mức nhạc so với giọng: khi có lời, và khi nghỉ
 L = json.load(open(f"jobs/{S}/script/lines.json")); V = json.load(open(f"jobs/{S}/remotion/voice-timing.json"))
@@ -23,7 +23,7 @@ hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 tt = lambda s: np.arange(int(s * SR)) / SR
 flt = lambda x, kind, f: sosfilt(butter(2, f, kind, fs=SR, output="sos"), x)
 def put(buf, t0, sig, g=1., pan=0.):
-    i = int(t0 * SR); k = max(0, -i); i = max(0, i); s = sig[k:k + max(0, n - i)] * g
+    i = int(t0 * SR); k = max(0, -i); i = max(0, i); s = sig[k:k + max(0, len(buf) - i)] * g
     buf[i:i+len(s), 0] += s * math.cos((pan + 1) * math.pi / 4); buf[i:i+len(s), 1] += s * math.sin((pan + 1) * math.pi / 4)
 def tone(m, dur, harm, roll, a=.01, d=None, det=0.):
     x = tt(dur); y = sum(np.sin(2 * np.pi * hz(m) * k * (1 + e) * x + k) / k ** roll for k in range(1, harm + 1) for e in ((-det, det) if det else (0,)))
@@ -35,32 +35,41 @@ def noise(dur, d, lo=None, hi=None):
     return flt(x, "low", hi) if hi else x
 def room(buf, sec, wet):
     x = tt(sec); ir = np.stack([flt(rng.standard_normal(len(x)) * np.exp(-x / (sec / 5)), "low", 4200) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0))
-    return buf + wet * np.stack([fftconvolve(buf[:, c], ir[:, c])[:n] for c in (0, 1)], 1)
+    ir = ir.astype(np.float32)
+    for c in (0, 1): buf[:, c] += wet * oaconvolve(buf[:, c], ir[:, c])[:len(buf)].astype(np.float32)
+    return buf
 
 # ── Nền kể chuyện: các lớp chơi suốt, độ dày đổi theo phần ──
 MIX = {  #        đệm  trầm  rải  trống  tích tắc
     "Hook":    (1.0, .9, .35, .0, .5), "Intro":  (.9, .9, .9, .45, .4), "Height": (1.0, .7, .9, .0, .4), "Paradox": (.7, .7, 1.1, .0, .7),
-    "Leg":     (1.0, 1.0, .8, .6, .5), "Whip":   (.8, 1.0, 1.0, .8, .7), "Timing": (.9, .9, .5, .3, 1.1), "End":    (1.2, 1.0, .9, .6, .3), "Life":   (1.2, .8, 1.0, .25, .2)}
+    "Leg":     (1.0, 1.0, .8, .6, .5), "Whip":   (.8, 1.0, 1.0, .8, .7), "Timing": (.9, .9, .5, .3, 1.1), "End":    (1.2, 1.0, .9, .6, .3), "Life":   (1.2, .8, 1.0, .25, .2),
+    "Cast":    (.9, .9, 1.0, .5, .3), "Cross":  (.9, .8, 1.0, .35, .8), "Measure": (1.0, .7, .9, .2, .7), "Gap":    (.9, 1.0, .8, .6, .9), "Shot": (.8, 1.0, 1.0, .7, .6),
+    "Keeper":  (1.1, .9, .8, .3, .9), "Fall":   (.9, .9, .9, .5, .6), "Recap":  (1.0, 1.1, 1.0, .8, 1.1)}
 beat = 60 / 84; bar = 4 * beat
 DARK, WARM = [(38, (62, 65, 69)), (34, (62, 65, 70)), (31, (62, 67, 70)), (33, (61, 64, 69))], [(34, (62, 65, 70)), (41, (60, 65, 69)), (36, (60, 64, 67)), (38, (62, 65, 69))]
-layer = [np.zeros((n, 2)) for _ in range(5)]
+# Mỗi lần chỉ giữ một lớp trong bộ nhớ: video 10 phút mà giữ cả năm lớp thì hết RAM.
+layer = [None] * 5
+def add(i, *a):
+    if i == now: put(layer[i], *a)
 kick, hat, tick, rim = drum(110, 46, .5, .13), noise(.12, .022, 7000), noise(.05, .008, 3000, 9000), noise(.3, .05, 900, 5000)
-for k in range(int(total / bar) + 1):
-    t0 = k * bar; part = next((p for p, (a, b) in P.items() if a <= t0 + bar / 2 < b), "Life"); r, tri = (WARM if part in ("End", "Life") else DARK)[k // 2 % 4]
-    if k % 2 == 0:
-        for j, m in enumerate((r + 12, *tri)): put(layer[0], t0, tone(m, 2 * bar + 1.2, 7, 1.5, a=.9, det=.0022), .05, (j - 1.5) * .5)
-    for b, g in ((0, 1), (1.5, .6), (2, .8), (3.5, .55)): put(layer[1], t0 + b * beat, tone(r, .9, 4, 1.3, d=.35), .3 * g)
-    for e, i in enumerate((0, 1, 2, 1, 3, 2, 1, 2)):
-        m = (*tri, tri[0] + 12)[i] + (12 if k % 4 == 3 and e > 3 else 0); put(layer[2], t0 + e * beat / 2, tone(m, 1.4, 5, 1.7, a=.004, d=.28), .14 * (1 if e % 4 == 0 else .7), .5 * math.sin(e * 1.9))
-    for b in (0, 2): put(layer[3], t0 + b * beat, kick, .6)
-    for b in (1, 3): put(layer[3], t0 + b * beat, rim, .22, .15)
-    for e in range(8): put(layer[3], t0 + e * beat / 2, hat, .07 if e % 2 else .04, -.3)
-    for e in range(8): put(layer[4], t0 + e * beat / 2, tick, .16 if e % 2 == 0 else .08, .35)
-c = np.arange(int(total * 100) + 2) / 100; bed = np.zeros((n, 2))
-for i, lay in enumerate(layer):
+def play():
+    for k in range(int(total / bar) + 1):
+        t0 = k * bar; part = next((p for p, (a, b) in P.items() if a <= t0 + bar / 2 < b), "Life"); r, tri = (WARM if part in ("End", "Life") else DARK)[k // 2 % 4]
+        if k % 2 == 0:
+            for j, m in enumerate((r + 12, *tri)): add(0, t0, tone(m, 2 * bar + 1.2, 7, 1.5, a=.9, det=.0022), .05, (j - 1.5) * .5)
+        for b, g in ((0, 1), (1.5, .6), (2, .8), (3.5, .55)): add(1, t0 + b * beat, tone(r, .9, 4, 1.3, d=.35), .3 * g)
+        for e, i in enumerate((0, 1, 2, 1, 3, 2, 1, 2)):
+            m = (*tri, tri[0] + 12)[i] + (12 if k % 4 == 3 and e > 3 else 0); add(2, t0 + e * beat / 2, tone(m, 1.4, 5, 1.7, a=.004, d=.28), .14 * (1 if e % 4 == 0 else .7), .5 * math.sin(e * 1.9))
+        for b in (0, 2): add(3, t0 + b * beat, kick, .6)
+        for b in (1, 3): add(3, t0 + b * beat, rim, .22, .15)
+        for e in range(8): add(3, t0 + e * beat / 2, hat, .07 if e % 2 else .04, -.3)
+        for e in range(8): add(4, t0 + e * beat / 2, tick, .16 if e % 2 == 0 else .08, .35)
+c = np.arange(int(total * 100) + 2) / 100; bed = np.zeros((n, 2), np.float32)
+for i in range(5):
+    now = i; layer[i] = lay = np.zeros((n, 2), np.float32); play()
     g = np.zeros(len(c))
     for p, (a, b) in P.items(): g[(c >= a) & (c <= b)] = MIX[p][i]
-    g = np.convolve(np.pad(g, 60, mode="edge"), np.ones(121) / 121, "valid"); bed += (room(lay, 2.2, .35) if i in (0, 2) else lay) * np.interp(T, c, g)[:, None]
+    g = np.convolve(np.pad(g, 60, mode="edge"), np.ones(121) / 121, "valid"); lay = room(lay, 2.2, .35) if i in (0, 2) else lay; lay *= np.interp(T, c, g).astype(np.float32)[:, None]; bed += lay; layer[i] = lay = None
 bed /= np.sqrt((bed ** 2).mean())
 
 # ── Mức theo lời: đo giọng thật, đặt nhạc thấp hơn đúng số dB ──
@@ -73,10 +82,10 @@ boom0, tk, tg, cut = C["HK02"][0], C["HK03"][0] + 32 / FPS, C["HK03"][0] + 58 / 
 for a, b in [(boom0 - .1, C["HK05"][0]), (C["SC032"][1] - .1, C["SC034"][0] - .2), (C["SC035"][1], C["SC037"][0]), (C["SC024"][1], C["SC026"][0]), (C["SC059"][1] + .1, C["SC061"][0] - .3)]: g[(c > a) & (c < b)] = 0
 y, sm = g[0], []
 for v in g: y += (v - y) * (.14 if v < y else .035); sm.append(y)
-bed *= (np.interp(T, c, sm) * ref * np.minimum(1, T / .3) * np.minimum(1, (total - T) / 1.8))[:, None]
+bed *= (np.interp(T, c, sm) * ref * np.minimum(1, T / .3) * np.minimum(1, (total - T) / 1.8)).astype(np.float32)[:, None]
 
 # ── Bùng nổ ──
-big = np.zeros((n, 2)); step = (tg - tk) / 4   # lưới nhịp để cú chạm bóng và lúc vào lưới đều rơi đúng phách
+big = np.zeros((min(n, int((cut + 3) * SR)), 2), np.float32); step = (tg - tk) / 4   # lưới nhịp để cú chạm bóng và lúc vào lưới đều rơi đúng phách
 x = tt(tk - boom0); u = x / x[-1]
 put(big, boom0, flt(rng.standard_normal(len(x)), "high", 500) * u ** 3, .16); put(big, boom0, np.sin(2 * np.pi * np.cumsum(110 * 2 ** (2 * u ** 2)) / SR) * u ** 2, .16)
 q = [tk - step * k for k in range(1, 13)] + [tk - step * (k + .5) for k in range(4)]
@@ -94,7 +103,7 @@ for k, m in enumerate((74, 77, 81, 86) + (86, 89, 94, 89, 93, 89, 84, 89, 91, 88
 big = room(big, 1.6, .2)
 # hãm đĩa: từ "Khoan", nhạc chậm dần và tụt cao độ trong 0,55 giây rồi im
 i0, m = int(cut * SR), int(.55 * SR); v = np.linspace(1, 0, m); pos = i0 + np.cumsum(v)
-stop = np.stack([np.interp(pos, np.arange(n), big[:, ch]) for ch in (0, 1)], 1) * (v ** .7)[:, None]; big[i0:] = 0; big[i0:i0+m] = stop
+stop = np.stack([np.interp(pos, np.arange(len(big)), big[:, ch]) for ch in (0, 1)], 1) * (v ** .7)[:, None]; big[i0:] = 0; big[i0:i0+m] = stop
 sec = slice(int(tk * SR), i0); big *= ref * db(1.0) / np.sqrt((big[sec] ** 2).mean()); big = np.tanh(big / .55) * .55
-out = bed + big; print("đỉnh", round(abs(out).max(), 2)); sf.write(f"public/jobs/{S}/audio/music.wav", np.clip(out, -.98, .98), SR)
+bed[:len(big)] += big; out = bed; print("đỉnh", round(abs(out).max(), 2)); sf.write(f"public/jobs/{S}/audio/music.wav", np.clip(out, -.98, .98), SR)
 print(round(total, 1), "giây; bùng nổ từ", round(boom0, 2), "chạm bóng", round(tk, 2), "vào lưới", round(tg, 2), "hãm", round(cut, 2))

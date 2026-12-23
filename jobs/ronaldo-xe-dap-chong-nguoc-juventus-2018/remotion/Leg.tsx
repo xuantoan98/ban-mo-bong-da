@@ -105,7 +105,7 @@ export const Leg: React.FC = () => {
   return (
     <AbsoluteFill>
       {sim ? <Sim f={f} /> : <Real f={f} />}
-      <Chapter f={f} n={3} text="Chân trái" />
+      <Chapter f={f} n={6} text="Chân trái" />
     </AbsoluteFill>
   );
 };
