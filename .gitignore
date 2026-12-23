@@ -18,3 +18,7 @@ jobs/*/audio/**/*.wav
 jobs/*/render/*.mp4
 jobs/*/render/*.wav
 jobs/*/delivery/*.mp4
+
+# Hai bản dựng Rooney cũ, không dùng nữa, chỉ giữ trên máy
+jobs/wayne-rooney-2011-extended/
+jobs/wayne-rooney-xe-dap-chong-nguoc-manchester-city-2011/
