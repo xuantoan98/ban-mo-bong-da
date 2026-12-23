@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/van-persie-bay-danh-dau-tay-ban-nha-2014/remotion/index.ts | grep van-persie-bay-danh-dau-tay-ban-nha-2014
