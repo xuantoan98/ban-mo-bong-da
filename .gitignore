@@ -1,0 +1,17 @@
+node_modules
+.venv/
+__pycache__/
+.DS_Store
+.env
+.claude/settings.local.json
+
+# Footage và khung hình tách ra: chưa rõ quyền sử dụng, không đưa vào git
+jobs/*/assets/*
+!jobs/*/assets/*.md
+!jobs/*/assets/*.csv
+public/jobs/
+
+# File sinh ra, dựng lại được bằng script
+jobs/*/audio/**/*.wav
+jobs/*/render/*.mp4
+jobs/*/delivery/*.mp4

@@ -1,0 +1,68 @@
+# Dựng hình, nhạc, giọng đọc
+
+`<slug>` là job mới. `D` là một thư mục tạm, giữ nguyên suốt một video để dùng lại các phần đã render. Python: `PY=.venv/bin/python`.
+
+## Thứ tự lệnh
+
+```bash
+mkdir -p public/jobs/<slug>/clip
+ffmpeg -i <footage> -fps_mode passthrough -q:v 2 -start_number 0 public/jobs/<slug>/clip/%04d.jpg
+python3 jobs/<slug>/script/build-script.py
+node jobs/<slug>/audio/make-voice.mjs            # hoặc kèm mã phần: 1. 3a.
+node jobs/<slug>/remotion/make-sfx.mjs
+$PY jobs/<slug>/remotion/make-music.py
+bash .claude/skills/goal-anatomy/scripts/assemble.sh <slug> $D <tên-file> all
+```
+
+Sau `make-voice.mjs` là xem được bản nháp trọn vẹn: phần nào chưa có cảnh thật thì hiện bảng chữ đúng thời lượng. Dùng bản này để nghe nhịp trước khi bỏ công dựng hình.
+
+Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đổi nhạc thì dùng `none`. Đổi lời ở phần nào thì phải render lại phần đó, rồi chạy lại `make-music.py`.
+
+## File nào làm gì
+
+| File trong job | Vai trò | Phải chỉnh cho bàn thắng mới |
+|---|---|---|
+| `script/build-script.py` | Nguồn duy nhất của lời, nhịp, nghỉ | Toàn bộ nội dung |
+| `audio/make-voice.mjs` | Giọng Trúc Ly, có bộ nhớ đệm theo câu | `SAY`: tên đọc sai |
+| `remotion/timeline.ts` | Mốc hình theo giọng thật | `LEADS`: thêm, bớt, đổi tên lớp |
+| `remotion/kit.tsx` | Footage, làm tối nền, viền sáng, ảnh bằng chứng | Vai của màu, dòng nguồn trong `Foot` |
+| `remotion/trace-outline.py` | Đường bao cầu thủ | Khoảng khung hình, vùng cắt, các điểm xương đặt tay |
+| `remotion/track-ball.py` | Bóng và độ trôi máy quay | Khoảng khung hình, vị trí bóng ban đầu |
+| `remotion/make-music.py` | Toàn bộ nhạc | `KICK`, `GOAL`, `MIX`, `SILENT` |
+
+- `outline.json` và `ball.json` do scaffold tạo chỉ là dữ liệu tạm một khung hình. Phải đo lại trước khi dùng `Glow`, `Figure`, `ballAt`.
+- Cảnh mẫu để tham khảo cách làm: các file `.tsx` trong job Ronaldo 2018. `T`, `Arrow`, `Plate`, `Tag` lấy từ job `cu-sut-phat-roberto-carlos-1997`. Hai job này phải còn trong dự án.
+- Mã câu: hook là `HK01...`, phần sau là `SC001...`. Thêm bớt câu làm đổi mã các câu phía sau trong nhóm; cảnh nên lấy câu theo thứ tự trong `part('LayerA').cues`, không ghi cứng mã.
+
+## Hình
+
+- **Đoạn chiếu trọn bàn thắng** dài khoảng 8 giây: toàn cảnh tới lúc chạm bóng → góc khác thấy bóng vào lưới → cận khung thành → ăn mừng. Không cắt khi bóng vừa chạm lưới. Góc nào hết footage thì nối góc khác, không kéo giãn khung hình.
+- Mỗi lần chứng minh: dừng hình → nền tối và nhạt màu → viền sáng chạy quanh **đường bao thật** → nhãn bật đúng từ đang đọc → trả lại hình.
+- Để dành hiệu ứng mạnh nhất cho một khoảnh khắc duy nhất (ở video mẫu là "Đây rồi. Chân trái.").
+- Dáng người trong mô phỏng lấy từ đường bao trong footage, cùng góc máy.
+- Mỗi màu một vai suốt video. Video mẫu: vàng là chân trái, xanh nhạt là chân phải, đỏ cam là lực và cảnh báo.
+- Trên footage ghi nguồn. Trên mô phỏng ghi "minh họa" hoặc "ước tính".
+- Lỗi đã gặp, cần soát: nhãn chồng nhau; nhãn che cầu thủ hoặc mũi tên; vật ra ngoài khung khi đẩy máy; bóng ma do trộn hai khung hình; chữ tràn khung.
+
+## Giọng
+
+- Trúc Ly, tốc độ chung 1.25, nhân với hệ số nhịp. Tốc độ áp một lần bằng `atempo`, không gửi tham số `speed` cho VieNeu.
+- Bọc từ nước ngoài bằng `<en>`; script báo lỗi nếu máy chủ không nhận ra thẻ. Tên Ý, Tây Ban Nha, Bồ Đào Nha hay bị đọc sai theo kiểu Anh: viết lại trong `SAY`, chữ trên hình giữ đúng gốc. Nhờ người dùng nghe kiểm tra tên mới.
+- VieNeu không chạy (`http://127.0.0.1:8787/api/health`) thì báo người dùng bật, không tự khởi động.
+
+## Nhạc và âm thanh
+
+Nhạc và hiệu ứng tự tổng hợp, không dùng mẫu của bên thứ ba.
+
+- **Nền kể chuyện:** thấp hơn giọng khoảng 16 dB khi có lời, tự nổi lên khi nghỉ. Mỗi phần một sắc thái qua bảng `MIX`; phần kết và liên hệ ấm hơn.
+- **Bùng nổ:** dồn từ câu 2 của hook, nổ đúng khung hình chạm bóng, đánh lần hai khi bóng vào lưới, giữ hết đoạn ăn mừng, rồi hãm như đĩa quay chậm ở "Khoan". Đo `KICK` và `GOAL` từ footage, tính từ đầu câu HK03.
+- **Im lặng:** câu nhãn "Lặng" tự tắt nhạc sau khi đọc. Thêm mã vào `SILENT` cho câu trả lời lớn nhất.
+- Không dùng `loudnorm` cho bản cuối, vì nó san phẳng cú bùng nổ. `assemble.sh` bù một mức cố định về -15 LUFS.
+
+## Soát trước khi giao
+
+- [ ] Video và tiếng dài bằng nhau; mức khoảng -15 LUFS, đỉnh dưới -1 dBFS; không có đoạn đen lạ.
+- [ ] Đã xem bảng hình cả video, và bảng dày hơn (khoảng 3 hình mỗi giây) ở cảnh vừa sửa.
+- [ ] Nhạc nổ đúng khung hình chạm bóng.
+- [ ] Footage chưa có quyền thì dòng "BẢN NHÁP NỘI BỘ" còn hiện.
+- [ ] `git status` không thấy footage.
