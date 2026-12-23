@@ -14,7 +14,7 @@ Hình được dựng bằng [Remotion](https://www.remotion.dev/) (React), gi�
 | [`wayne-rooney-hai-cai-lech-manchester-city-2011`](jobs/wayne-rooney-hai-cai-lech-manchester-city-2011/01-brief.md) | Hai cái lệch, sao cộng lại thành bàn thắng đẹp nhất? | Đã dựng xong, 10 phút 7 giây. Footage chưa có giấy phép |
 | [`cu-sut-phat-roberto-carlos-1997`](jobs/cu-sut-phat-roberto-carlos-1997/README.md) | Thứ gì đã kéo quả bóng quay lại? | Bản thử đầu tiên, dựng hoàn toàn bằng 2D/3D. Hướng này không còn dùng |
 
-Không xóa hay đổi tên hai job này: job mới chép khung từ job Ronaldo và dùng thành phần vẽ của job Roberto Carlos.
+Không xóa hay đổi tên job Ronaldo và job Roberto Carlos: job mới chép khung từ job Ronaldo và dùng thành phần vẽ của job Roberto Carlos.
 
 ## Cài đặt
 
