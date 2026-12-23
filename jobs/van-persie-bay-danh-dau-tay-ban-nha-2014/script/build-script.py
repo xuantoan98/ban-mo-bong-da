@@ -10,7 +10,7 @@ V, M = "Video thực", "Mô phỏng"
 # (tên phần, câu hỏi đang mở, [(lời, nhịp, nghỉ sau, hình, chú thích/bằng chứng, nguồn)])
 S = [
 ("1. Hook", "Cú bay để làm gì, khi quả bóng đã đi rồi?", [
-("<en>Van Persie</en>!!! Anh biết bay thật sao?", "Nhấn", .35, V+": quay chậm, thân người nằm ngang giữa trời", "Viền sáng, đôi cánh gió", "V1"),
+("<en>Van Persie</en>!!! Anh biết bay thật sao?", "Nhấn", .35, V+": quay chậm, thân người nằm ngang giữa trời", "Vệt bay: bốn hình thật của anh ở các khung trước", "V1"),
 ("Hãy nhìn pha bóng này, và cảm nhận.", "Nhẹ", .15, V+": trở về lúc Blind có bóng", "", "V1"),
 ("...", "Lặng", 8.9, V+": trọn bàn thắng tốc độ thật, ăn mừng", "Không chú thích", "V1"),
 ("Khoan. Tua lại. Dừng ở đây.", "Lặng", .6, V+": tua ngược, dừng ở khung 252", "", "V1"),

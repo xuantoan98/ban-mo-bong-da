@@ -2,7 +2,7 @@
 - Nền kể chuyện: mỗi phần một mức dày mỏng riêng, tự hạ khi có lời, tắt ở các khoảng lặng.
 - Bùng nổ: dồn từ câu HK02, nổ đúng lúc chân chạm bóng, đánh lần hai khi bóng vào lưới, hãm lại ở "Khoan".
 Chạy: .venv/bin/python jobs/<slug>/remotion/make-music.py"""
-import json, math, re
+import functools, json, math, re
 import numpy as np, soundfile as sf
 from scipy.signal import butter, oaconvolve, sosfilt
 S = "van-persie-bay-danh-dau-tay-ban-nha-2014"; SR = 44100; FPS = 30
@@ -27,6 +27,7 @@ flt = lambda x, kind, f: sosfilt(butter(2, f, kind, fs=SR, output="sos"), x)
 def put(buf, t0, sig, g=1., pan=0.):
     i = int(t0 * SR); k = max(0, -i); i = max(0, i); s = sig[k:k + max(0, len(buf) - i)] * g
     buf[i:i+len(s), 0] += s * math.cos((pan + 1) * math.pi / 4); buf[i:i+len(s), 1] += s * math.sin((pan + 1) * math.pi / 4)
+@functools.lru_cache(maxsize=None)  # cùng một nốt chỉ tính một lần, tiếng không đổi
 def tone(m, dur, harm, roll, a=.01, d=None, det=0.):
     x = tt(dur); y = sum(np.sin(2 * np.pi * hz(m) * k * (1 + e) * x + k) / k ** roll for k in range(1, harm + 1) for e in ((-det, det) if det else (0,)))
     return y * np.minimum(1, x / a) * (np.exp(-x / d) if d else np.minimum(1, (dur - x) / min(.8, dur / 2)))

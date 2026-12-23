@@ -10,6 +10,7 @@ jobs/*/assets/*
 !jobs/*/assets/*.md
 !jobs/*/assets/*.csv
 public/jobs/
+jobs/*/*.mp4
 jobs/*/thumbnail/*.jpg
 jobs/*/thumbnail/*.png
 

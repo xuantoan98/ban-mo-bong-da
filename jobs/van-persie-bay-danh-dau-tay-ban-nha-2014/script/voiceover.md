@@ -14,7 +14,7 @@ Bàn thắng của Robin van Persie, Tây Ban Nha 1-5 Hà Lan, 13/06/2014. Giọ
 
 | Mã | Lời đọc | Nhịp | Hình | Chú thích, bằng chứng | Nguồn |
 |---|---|---|---|---|---|
-| HK01 | Van Persie!!! Anh biết bay thật sao? | Nhấn | Video thực: quay chậm, thân người nằm ngang giữa trời | Viền sáng, đôi cánh gió | V1 |
+| HK01 | Van Persie!!! Anh biết bay thật sao? | Nhấn | Video thực: quay chậm, thân người nằm ngang giữa trời | Vệt bay: bốn hình thật của anh ở các khung trước | V1 |
 | HK02 | Hãy nhìn pha bóng này, và cảm nhận. | Nhẹ | Video thực: trở về lúc Blind có bóng |  | V1 |
 | HK03 | *(không lời, tiếng sân)* | Lặng | Video thực: trọn bàn thắng tốc độ thật, ăn mừng | Không chú thích | V1 |
 | HK04 | Khoan. Tua lại. Dừng ở đây. | Lặng | Video thực: tua ngược, dừng ở khung 252 |  | V1 |

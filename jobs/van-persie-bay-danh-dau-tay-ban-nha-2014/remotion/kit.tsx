@@ -28,21 +28,30 @@ export const smooth = (f: number, a: number, b: number, x: number, y: number) =>
 export const d = (pts: P2[]) => (pts.length ? `M${pts.map((p) => p.join(' ')).join('L')}Z` : '');
 
 /** Máy quay trên khung hình: tâm (x, y) và độ phóng z. */
-export type Cam = { x: number; y: number; z: number };
-export const fit = (c: Cam): Cam => ({ z: c.z, x: cl(c.x, W / 2 / c.z, W - W / 2 / c.z), y: cl(c.y, H / 2 / c.z, H - H / 2 / c.z) });
-export const toScreen = (c: Cam, p: P2): P2 => [(p[0] - c.x) * c.z + W / 2, (p[1] - c.y) * c.z + H / 2];
+export type Cam = { x: number; y: number; z: number; ok?: boolean };
+/** Footage người dùng cung cấp 23/12/2026 (1920x908 sau khi bỏ dải đen) nằm ở đâu trên hệ tọa độ 1920x1080 của mọi phép đo.
+ *  Đo bằng so khớp với bản cũ: cùng số khung, phóng 1,002 lần, dịch lên 65,9 px, mất 153 px phía trên và 21 px phía dưới. */
+export const PIC = { left: 1.9, top: 152.9, width: 1916.2, height: 905.7 };
+const RIGHT = PIC.left + PIC.width, BOTTOM = PIC.top + PIC.height, FILL = H / (PIC.height - 1);
+/** Máy quay luôn nằm trọn trong phần có hình: độ phóng 1 thành vừa kín khung, từ 1,6 trở lên giữ nguyên. */
+export const fit = (c: Cam): Cam => {
+  if (c.ok) return c;
+  const z = Math.max(FILL, c.z < 1.6 ? FILL + ((c.z - 1) * (1.6 - FILL)) / 0.6 : c.z);
+  return { ok: true, z, x: cl(c.x, PIC.left + 0.5 + W / 2 / z, RIGHT - 0.5 - W / 2 / z), y: cl(c.y, PIC.top + 0.5 + H / 2 / z, BOTTOM - 0.5 - H / 2 / z) };
+};
+export const toScreen = (raw: Cam, p: P2): P2 => { const c = fit(raw); return [(p[0] - c.x) * c.z + W / 2, (p[1] - c.y) * c.z + H / 2]; };
 const src = (n: number) => staticFile(`jobs/${SLUG}/clip/${String(Math.round(n)).padStart(4, '0')}.jpg`);
 
 /** Khung hình thật; dim 0..1 làm tối và rút màu nền, chỉ chừa phần trong keep. */
-export const Footage: React.FC<{ n: number; cam: Cam; dim?: number; keep?: P2[][]; blend?: boolean; children?: React.ReactNode }> = ({ n: raw, cam, dim = 0, keep = [], blend, children }) => {
-  const n = blend ? Math.floor(raw) : raw, mix = blend ? raw - n : 0;
-  const img: React.CSSProperties = { position: 'absolute', left: 0, top: 0, width: W, height: H };
+export const Footage: React.FC<{ n: number; cam: Cam; dim?: number; keep?: P2[][]; blend?: boolean; children?: React.ReactNode }> = ({ n: raw, cam: want, dim = 0, keep = [], blend, children }) => {
+  const n = blend ? Math.floor(raw) : raw, mix = blend ? raw - n : 0, cam = fit(want);
+  const img: React.CSSProperties = { position: 'absolute', maxWidth: 'none', ...PIC };
   return (
     <AbsoluteFill style={{ background: C.night, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2 - cam.x * cam.z}px, ${H / 2 - cam.y * cam.z}px) scale(${cam.z})` }}>
         <Img src={src(n)} style={{ ...img, filter: dim > 0.01 ? `brightness(${1 - 0.74 * dim}) saturate(${1 - 0.8 * dim})` : undefined }} />
         {mix > 0.02 && <Img src={src(n + 1)} style={{ ...img, opacity: mix, filter: dim > 0.01 ? `brightness(${1 - 0.74 * dim}) saturate(${1 - 0.8 * dim})` : undefined }} />}
-        {dim > 0.01 && keep.map((k, i) => (k.length ? <Img key={i} src={src(n)} style={{ ...img, clipPath: `path('${d(k)}')`, filter: `brightness(${1 + 0.04 * dim}) saturate(${1 + 0.05 * dim})` }} /> : null))}
+        {dim > 0.01 && keep.map((k, i) => (k.length ? <div key={i} style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, clipPath: `path('${d(k)}')` }}><Img src={src(n)} style={{ ...img, filter: `brightness(${1 + 0.04 * dim}) saturate(${1 + 0.05 * dim})` }} /></div> : null))}
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>{children}</svg>
       </div>
     </AbsoluteFill>
@@ -105,11 +114,13 @@ export const SpinBar: React.FC<{ fill: number; share: number; lock?: number; opa
     </g>
   );
 };
+/** Dòng nguồn trên mọi cảnh có footage. */
+export const SRC = 'Tư liệu trận đấu: FIFA World Cup 2014';
 /** Dòng "BẢN NHÁP NỘI BỘ": chỉ tắt khi người dùng yêu cầu. */
 const DRAFT = false;
 export const Foot: React.FC<{ sim?: boolean; children?: string }> = ({ sim, children }) => (
   <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
-    <T x={56} y={H - 34} size={24} weight={600} color={C.chalkDim} halo>{children ?? (sim ? 'Mô phỏng minh họa, dáng người lấy từ video' : 'Tư liệu trận đấu: FIFA TV')}</T>
+    <T x={56} y={H - 34} size={24} weight={600} color={C.chalkDim} halo>{children ?? (sim ? 'Mô phỏng minh họa, dáng người lấy từ video' : SRC)}</T>
     {DRAFT && <T x={W - 56} y={H - 34} size={24} weight={800} color={C.force} anchor="end" halo>BẢN NHÁP NỘI BỘ, chưa có giấy phép footage</T>}
   </svg></AbsoluteFill>
 );

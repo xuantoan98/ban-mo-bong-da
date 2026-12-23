@@ -32,7 +32,7 @@ Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đ�
 
 - `outline.json` và `ball.json` do scaffold tạo chỉ là dữ liệu tạm một khung hình. Phải đo lại trước khi dùng `Glow`, `Figure`, `ballAt`.
 - Cảnh mẫu để tham khảo cách làm: các file `.tsx` trong job Ronaldo 2018. `T`, `Arrow`, `Plate`, `Tag` lấy từ job `cu-sut-phat-roberto-carlos-1997`. Hai job này phải còn trong dự án.
-- **Hiệu ứng riêng ở câu mở đầu:** khi khung hình dừng, cho một hiệu ứng cuốn quanh người (nửa sau khuất sau lưng, nửa trước vắt qua người), hợp với câu thốt lên, mỗi video một kiểu. Mẫu: `Orbit` (hành tinh, Ronaldo) và `Vortex` (lửa cuộn lên bóng, Rooney) trong `Hook.tsx`. Đặt chữ vào chỗ trống, không che người.
+- **Hiệu ứng riêng ở câu mở đầu:** khi khung hình dừng, cho một hiệu ứng cuốn quanh người (nửa sau khuất sau lưng, nửa trước vắt qua người), hợp với câu thốt lên, mỗi video một kiểu. Mẫu: `Orbit` (hành tinh, Ronaldo), `Vortex` (lửa cuộn lên bóng, Rooney) và `Trail` (vệt bay: hình người thật ở các khung trước, cắt bằng `make-cutouts.py`, Van Persie) trong `Hook.tsx`. Người dùng đã bỏ hiệu ứng mọc cánh và luồng gió, chọn vệt bay từ 6 mẫu. Đặt chữ vào chỗ trống, không che người.
 - Mã câu: hook là `HK01...`, phần sau là `SC001...`. Thêm bớt câu làm đổi mã các câu phía sau trong nhóm; cảnh nên lấy câu theo thứ tự trong `part('LayerA').cues`, không ghi cứng mã.
 
 ## Hình

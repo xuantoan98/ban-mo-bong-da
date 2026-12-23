@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 const SLUG = 'van-persie-bay-danh-dau-tay-ban-nha-2014', VOICE = 'Trúc Ly', LUFS = -15;
-const URL0 = 'http://127.0.0.1:8787', raw = `jobs/${SLUG}/audio/scenes`, dst = `public/jobs/${SLUG}/audio/voice`;
+// VIENEU_URL: máy chủ khác; RAW=1: chỉ đọc thô, để chạy nhiều phần song song rồi chạy lại một lần không RAW cho cả bài.
+const URL0 = process.env.VIENEU_URL ?? 'http://127.0.0.1:8787', raw = `jobs/${SLUG}/audio/scenes`, dst = `public/jobs/${SLUG}/audio/voice`;
 // Tên không phải tiếng Anh, đọc kiểu Anh bị sai: viết lại theo âm gần đúng, ví dụ { 'Buffon': 'Boo fawn' }.
 const SAY = { 'Casillas': 'Kah see yas', 'Iker Casillas': 'Ee ker Kah see yas', 'Piqué': 'Pee kay', 'Daley Blind': 'Dah lay Blint', 'Blind': 'Blint' };
 // Câu cần diễn: đọc rời từng mảnh rồi ghép. tempo, gain (dB), gap (giây nghỉ sau mảnh) của riêng mảnh; câu này không nhân thêm nhịp chung.
@@ -22,7 +23,8 @@ const speak = async (id, t, wav) => {
   const r = await (await fetch(`${URL0}/api/synthesize`, { method: 'POST', body: form })).json();
   if (!r.ok) throw new Error(`${id}: ${r.error}`);
   if (r.result.used_voice !== VOICE) throw new Error(`${id}: sai giọng ${r.result.used_voice}`);
-  const tags = (say(t).match(/<en>/g) ?? []).length, en = r.result.english;
+  // Có bản máy chủ báo lại các cụm <en> đã nhận (english); bản VieNeu 3.8 đọc thẻ ngay trong SDK và chỉ trả spoken_text.
+  const count = (x) => (x.match(/<en>/g) ?? []).length, tags = count(say(t)), en = r.result.english ?? { problems: [], phrases: Array(count(r.result.spoken_text ?? '')) };
   if (en.problems.length || en.phrases.length < tags) throw new Error(`${id}: thẻ <en> chưa được nhận: ${JSON.stringify(en)}`);
   fs.writeFileSync(wav, Buffer.from(await (await fetch(URL0 + r.result.audio_url)).arrayBuffer()));
 };
@@ -36,12 +38,13 @@ for (const l of lines) {
   }
   const key = crypto.createHash('sha1').update(say(l.speech) + VOICE).digest('hex').slice(0, 10), wav = `${raw}/${l.id}.wav`, meta = `${raw}/${l.id}.json`;
   if (fs.existsSync(wav) && fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta)).key === key) continue;
-  await speak(l.id, l.speech, `${raw}/tmp.wav`);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${raw}/tmp.wav`, '-af', TRIM, wav]);
+  const tmp = `${raw}/tmp-${l.id}.wav`;
+  await speak(l.id, l.speech, tmp);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-af', TRIM, wav]); fs.rmSync(tmp);
   fs.writeFileSync(meta, JSON.stringify({ key, sec: dur(wav), sylPerSec: +(l.syllables / dur(wav)).toFixed(2) }));
   console.log(l.id, fs.readFileSync(meta, 'utf8'));
 }
-fs.rmSync(`${raw}/tmp.wav`, { force: true });
+if (process.env.RAW) process.exit(0);
 fs.writeFileSync(`${raw}/list.txt`, lines.map((l) => `file '${l.id}.wav'`).join('\n'));
 const p = spawnSync('ffmpeg', ['-hide_banner', '-nostdin', '-f', 'concat', '-safe', '0', '-i', `${raw}/list.txt`, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
 fs.rmSync(`${raw}/list.txt`);
