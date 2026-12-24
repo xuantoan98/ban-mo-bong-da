@@ -66,6 +66,6 @@ Người dùng đã loại kiểu chỉ cắt từ footage, bản vẽ trừu t�
 ## Giới hạn
 
 - Giấy phép của ảnh chân dung không bao gồm khung hình trận đấu. Nói rõ khi giao, không hứa tránh được khiếu nại.
-- Ảnh gốc và thumbnail chứa footage nên không đưa vào git (`.gitignore` đã loại).
+- Ảnh trong `jobs/<slug>/thumbnail/` được đưa lên git cùng thông tin job (người dùng yêu cầu 24/12/2026). Ảnh gốc trong `public/jobs/` thì không.
 - Học bố cục từ kênh khác thì được, không lấy logo, tên hay ảnh của họ.
 - Người dùng đổi ý về bố cục thì sửa `src/Thumbnail.tsx` và skill này.

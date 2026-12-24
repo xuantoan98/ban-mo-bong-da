@@ -5,19 +5,15 @@ __pycache__/
 .env
 .claude/settings.local.json
 
-# Footage và khung hình tách ra: chưa rõ quyền sử dụng, không đưa vào git
-jobs/*/assets/*
-!jobs/*/assets/*.md
-!jobs/*/assets/*.csv
-public/jobs/
-jobs/*/thumbnail/*.jpg
-jobs/*/thumbnail/*.png
+# Video: footage gốc và bản render. Mọi thông tin khác của job (lời, nghiên cứu, mã dựng, thumbnail, nội dung đăng) đều đưa lên git
+*.mp4
+*.mov
+*.mkv
+*.webm
 
-# File sinh ra, dựng lại được bằng script
-jobs/*/audio/**/*.wav
-jobs/*/render/*.mp4
-jobs/*/render/*.wav
-jobs/*/delivery/*.mp4
+# Khung hình cắt từ footage và âm thanh để render: vài GB, dựng lại được bằng script
+public/jobs/
+jobs/**/*.wav
 
 # Hai bản dựng Rooney cũ, không dùng nữa, chỉ giữ trên máy
 jobs/wayne-rooney-2011-extended/

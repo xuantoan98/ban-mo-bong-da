@@ -25,7 +25,7 @@ Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đ�
 | `script/build-script.py` | Nguồn duy nhất của lời, nhịp, nghỉ | Toàn bộ nội dung |
 | `audio/make-voice.mjs` | Giọng Trúc Ly, có bộ nhớ đệm theo câu | `SAY`: tên đọc sai |
 | `remotion/timeline.ts` | Mốc hình theo giọng thật | `LEADS`: thêm, bớt, đổi tên lớp |
-| `remotion/kit.tsx` | Footage, làm tối nền, viền sáng, ảnh bằng chứng | Vai của màu, dòng nguồn trong `Foot` |
+| `remotion/kit.tsx` | Footage, làm tối nền, viền sáng, ảnh bằng chứng | Vai của màu, ghi chú trong `Foot` |
 | `remotion/trace-outline.py` | Đường bao cầu thủ | Khoảng khung hình, vùng cắt, các điểm xương đặt tay |
 | `remotion/track-ball.py` | Bóng và độ trôi máy quay | Khoảng khung hình, vị trí bóng ban đầu |
 | `remotion/make-music.py` | Toàn bộ nhạc | `KICK`, `GOAL`, `MIX`, `SILENT` |
@@ -42,8 +42,18 @@ Lần sửa sau chỉ kê phần đổi hình: `... <tên-file> Hook`. Chỉ đ�
 - Để dành hiệu ứng mạnh nhất cho một khoảnh khắc duy nhất (ở video mẫu là "Đây rồi. Chân trái.").
 - Dáng người trong mô phỏng lấy từ đường bao trong footage, cùng góc máy.
 - Mỗi màu một vai suốt video. Video mẫu: vàng là chân trái, xanh nhạt là chân phải, đỏ cam là lực và cảnh báo.
-- Trên footage ghi nguồn. Trên mô phỏng ghi "minh họa" hoặc "ước tính".
+- **Không in dòng nguồn footage** ("Tư liệu trận đấu: FIFA" và tương tự) lên video (yêu cầu 24/12/2026); nguồn ghi trong `01-brief.md` và tin nhắn giao. Số ước tính trên footage vẫn ghi chú "đo từ hình, có thể lệch". Trên mô phỏng ghi "minh họa" hoặc "ước tính".
 - Lỗi đã gặp, cần soát: nhãn chồng nhau; nhãn che cầu thủ hoặc mũi tên; vật ra ngoài khung khi đẩy máy; bóng ma do trộn hai khung hình; chữ tràn khung.
+
+## Viền và chú thích (từ video James Rodríguez 2014)
+
+Mẫu ở `jobs/james-rodriguez-vo-le-xoay-nguoi-uruguay-2014/remotion/`:
+
+- `trace-outline.py`: đặt khớp xương bằng tay ở các khung chính (khung nào chân tay vung nhanh thì đặt riêng), rồi graph cut tìm mép thật. Xem bảng `trace.png` từng khung; mảnh nền dính vào người thì thêm vào `CUT`.
+- `tech.tsx`: `Neon` (viền, quầng sáng chỉ tỏa ra ngoài thân), `Shot` (nền tối, giữ nguyên màu nhân vật), `Lock` (khung ngắm khóa mục tiêu, dây dẫn, bảng tên), `pushIn` (đẩy máy), `safe` (không lộ dải đen của footage).
+- `loosen.py`: chạy sau các script vẽ viền, nới đường bao ra ngoài thân 11 px và gộp quả bóng khi nó ở trước mặt. Không để vòng bóng khoét vào đường bao: sẽ mất mặt.
+- Câu cuối hook ("lên bàn mổ") luôn thu cảnh thành tấm ảnh nghiêng, có bốn góc ngắm, vạch quét chạy từ trên xuống và tên kênh ở dưới. **Dùng sẵn `<LenBanMo>` trong `src/LenBanMo.tsx`, không vẽ lại**; mẫu cách gọi: cảnh cuối `Hook.tsx` của job Kroos, kèm tiếng `lock` và `scan`. `assemble.sh` dừng nếu thiếu.
+- `epic.py`: nhạc hùng tráng tự tổng hợp.
 
 ## Giọng
 
@@ -63,8 +73,9 @@ Nhạc và hiệu ứng tự tổng hợp, không dùng mẫu của bên thứ b
 
 ## Soát trước khi giao
 
+- [ ] `scripts/soat.py` không còn dòng `LỖI`; các cảnh ở dòng `XEM` đã mở ra xem.
 - [ ] Video và tiếng dài bằng nhau; mức khoảng -15 LUFS, đỉnh dưới -1 dBFS; không có đoạn đen lạ.
 - [ ] Đã xem bảng hình cả video, và bảng dày hơn (khoảng 3 hình mỗi giây) ở cảnh vừa sửa.
 - [ ] Nhạc nổ đúng khung hình chạm bóng.
-- [ ] Footage chưa có quyền thì dòng "BẢN NHÁP NỘI BỘ" còn hiện.
+- [ ] Trên hình không còn dòng "Tư liệu trận đấu: ...", "BẢN NHÁP NỘI BỘ" hay chữ nháp nào (`DRAFT = false` trong `kit.tsx`), và không có dòng nguồn footage. Footage chưa có quyền thì nói trong tin nhắn giao.
 - [ ] `git status` không thấy footage.

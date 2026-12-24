@@ -94,7 +94,7 @@ Chi tiết từng bước và những chỗ phải chỉnh theo footage: [`produ
 
 - **Sự thật trước hết.** Không bịa con số. Ước tính, giả định và mô hình phải được nói rõ trong lời hoặc trên hình.
 - **Video thực là bằng chứng.** Mô phỏng chỉ dùng cho thứ camera không quay được.
-- **Bản quyền.** Chỉ dùng footage có quyền sử dụng, không đưa footage vào git, không che logo đơn vị giữ bản quyền. Chưa có quyền thì giữ dòng "BẢN NHÁP NỘI BỘ" và không đăng.
+- **Bản quyền.** Chỉ dùng footage có quyền sử dụng, không đưa footage vào git, không che logo đơn vị giữ bản quyền. Chưa có quyền thì nói rõ khi giao, không in chữ nháp lên video.
 
 ## Giấy phép
 

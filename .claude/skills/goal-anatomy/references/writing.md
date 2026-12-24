@@ -86,7 +86,7 @@ Mạch đã duyệt:
 ## Tránh
 
 - Mở đầu bằng tả cảnh, ngày tháng hay tiểu sử.
-- Sáo ngữ (trừ câu do chính người dùng chọn, như câu mở của video Rooney): "không thể tin nổi", "đi vào lịch sử", "vũ điệu sân cỏ". "Siêu phẩm" chỉ dùng ở lời mời.
+- Sáo ngữ (trừ câu do chính người dùng chọn, như câu mở của video Rooney): "không thể tin nổi", "đi vào lịch sử", "vũ điệu sân cỏ". "Siêu phẩm" chỉ dùng ở lời mời, trừ câu mở "Siêu phẩm của số 10" do người dùng chọn cho video James Rodríguez.
 - "Như chúng ta đã biết", "theo định luật", "có thể bạn chưa biết".
 - Câu chung chung giả vờ bí ẩn. "Theo một cách ít ai để ý" là mắt xích yếu nhất của hook mẫu; nói được điều cụ thể thì nói.
 - Phiên âm tên riêng kiểu "Rô-nan-đô".

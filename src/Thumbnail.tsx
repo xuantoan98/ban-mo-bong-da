@@ -17,7 +17,7 @@ export type ThumbnailProps = {
   /** Màu nền sau nhân vật: [giữa, giữa chừng, rìa]. */
   tint?: [string, string, string];
   /** Cảnh thật có vẽ chiến thuật. `path` và `marks` tính bằng pixel của khung hình này. */
-  scene: Shot & { path?: P2[]; marks?: { p: P2; r?: number; color: string; label?: string; labelTo?: P2 }[] };
+  scene: Shot & { path?: P2[]; /** Đường phụ màu đỏ cam, ví dụ hướng ban đầu của bóng. */ path2?: P2[]; marks?: { p: P2; r?: number; color: string; label?: string; labelTo?: P2 }[] };
   /** Ảnh PNG đã tách nền trong public/jobs/<slug>/thumb/, đặt theo pixel trên thumbnail. */
   hero?: { file: string; left: number; top: number; width: number };
   /** Nhân vật phụ mờ ở mép phải; `from` là chỗ ảnh bắt đầu hiện (pixel trên thumbnail). */
@@ -34,7 +34,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ slug, clip = 'clip', line1
   const frame = (n: number) => staticFile(`jobs/${slug}/${clip}/${String(n).padStart(4, '0')}.jpg`);
   const place = (s: Shot): React.CSSProperties => ({ position: 'absolute', width: 1920 * s.zoom, left: s.to[0] - s.at[0] * s.zoom, top: s.to[1] - s.at[1] * s.zoom });
   const on = (p: P2): P2 => [(p[0] - scene.at[0]) * scene.zoom + scene.to[0], (p[1] - scene.at[1]) * scene.zoom + scene.to[1]];
-  const path = (scene.path ?? []).map(on), d = path.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(''), end = path[path.length - 1];
+  const path = (scene.path ?? []).map(on), d = path.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(''), end = path[path.length - 1], d2 = (scene.path2 ?? []).map(on).map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('');
   const c = inset?.center ?? [911, 799], fadeIn = second ? (second.from - (second.to[0] - second.at[0] * second.zoom)) : 0;
   return <AbsoluteFill style={{ background: tint[2] }}>
     <AbsoluteFill style={{ background: `radial-gradient(circle at 74% 45%, ${tint[0]} 0, ${tint[1]} 45%, ${tint[2]} 100%)` }} />
@@ -43,6 +43,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ slug, clip = 'clip', line1
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(5,8,6,.94) 0, rgba(5,8,6,.82) 27%, rgba(5,8,6,0) 52%)', maskImage: 'linear-gradient(90deg, #000 45%, transparent 72%)' }} />
     <Layer>
       {scene.marks?.map((m, i) => { const [x, y] = on(m.p), r = m.r ?? 66; return <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.42} fill={m.color} fillOpacity={0.28} stroke={m.color} strokeWidth={9} />; })}
+      {d2 && <><path d={d2} fill="none" stroke="#000" strokeWidth={18} opacity={0.5} strokeLinecap="round" strokeDasharray="4 22" /><path d={d2} fill="none" stroke="#FF5A36" strokeWidth={10} strokeLinecap="round" strokeDasharray="4 22" /></>}
       {end && <><path d={d} fill="none" stroke="#000" strokeWidth={20} opacity={0.45} strokeLinecap="round" /><path d={d} fill="none" stroke={GOLD} strokeWidth={11} strokeLinecap="round" strokeDasharray="30 19" /><circle cx={end[0]} cy={end[1]} r={20} fill="#fff" stroke={GOLD} strokeWidth={8} /></>}
       {scene.marks?.map((m, i) => { if (!m.label) return null; const [x, y] = on(m.p), [dx, dy] = m.labelTo ?? [0, 74], w = m.label.length * 31 + 28; return <g key={i} transform={`translate(${x + dx} ${y + dy}) skewX(-9)`}><rect x={-w / 2} y={-34} width={w} height={68} rx={12} fill="#FF4A2B" stroke="#fff" strokeWidth={6} /><text y={17} textAnchor="middle" fontWeight={900} fontSize={48} fill="#fff">{m.label}</text></g>; })}
     </Layer>
