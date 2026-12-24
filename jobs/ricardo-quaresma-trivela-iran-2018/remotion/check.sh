@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/ricardo-quaresma-trivela-iran-2018/remotion/index.ts | grep ricardo-quaresma-trivela-iran-2018

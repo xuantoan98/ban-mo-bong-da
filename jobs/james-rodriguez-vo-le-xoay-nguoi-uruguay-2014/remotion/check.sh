@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/james-rodriguez-vo-le-xoay-nguoi-uruguay-2014/remotion/index.ts | grep james-rodriguez-vo-le-xoay-nguoi-uruguay-2014

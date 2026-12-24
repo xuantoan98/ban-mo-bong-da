@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/lionel-messi-do-bong-nigeria-2018/remotion/index.ts jobs/lionel-messi-do-bong-nigeria-2018/remotion/Soat.tsx | grep lionel-messi-do-bong-nigeria-2018

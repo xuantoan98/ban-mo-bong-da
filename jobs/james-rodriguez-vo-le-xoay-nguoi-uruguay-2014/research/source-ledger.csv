@@ -1,0 +1,14 @@
+source_id,claim_or_question,source_title,publisher,url,published_or_updated_at,event_date,source_type,reliability,what_it_supports,limitations,claim_status,checked_at
+T1,"Diễn biến, tỉ số",Colombia 2-0 Uruguay,ESPN / AP,https://www.espn.com/soccer/report/_/gameId/383253,,2014-06-28,tường thuật,cao,Bàn thắng phút 28; Colombia lần đầu vào tứ kết; Suárez vắng vì án treo giò,,đã đọc,2026-12-24
+T2,Mô tả pha bóng,Tường thuật trận Colombia - Uruguay,World Soccer,https://www.worldsoccer.com/?p=354832,,2014-06-28,tường thuật,trung bình,"Aguilar đánh đầu, James đỡ ngực rồi vô lê",Khoảng cách các báo ghi 22 hoặc 25 yard; tự đo,đã đọc,2026-12-24
+T3,"Tuổi, sáu bàn, Giày Vàng, Puskás",James Rodríguez,Wikipedia,https://en.wikipedia.org/wiki/James_Rodr%C3%ADguez,,,bách khoa,trung bình,Sinh 12/7/1991; vua phá lưới World Cup 2014; Puskás 2014,,đã đọc,2026-12-24
+T4,Lời Óscar Tabárez sau trận,"Malay Mail, bài số 696683",Malay Mail,,,2014-06-28,báo,trung bình,"Không trách đội mình, bàn thắng là công của James","Trang chặn truy cập, chỉ đọc qua kết quả tìm kiếm; lời trong video là thuật lại",chưa đọc bản gốc,2026-12-24
+T5,Báo viết bóng vào góc cao,Tường thuật giữa trận,Sports Mole,,,2014-06-28,tường thuật,trung bình,"Ghi ""top corner""",Trái với số đo từ hình,đã đọc,2026-12-24
+T6,"Bàn đẹp nhất giải, sáu bàn",Bài số 37372881,ESPN UK,,,2014-07,báo,cao,Bàn thắng đẹp nhất giải; Giày Vàng,,đã đọc,2026-12-24
+T7,Tứ kết Brazil 2-1 Colombia,2014 FIFA World Cup knockout stage,Wikipedia,https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_knockout_stage,,2014-07-04,bách khoa,trung bình,Tỉ số tứ kết,,đã đọc,2026-12-24
+R1,Nhắm mắt đi bộ tới đích,"Philbeck và cộng sự, 2010",PMC,https://pmc.ncbi.nlm.nih.gov/articles/PMC2883722/,2010,,nghiên cứu,cao,Trung bình gần như không lệch với đích tới khoảng 20 m,"Đi bộ, không phải sút bóng",đã đọc,2026-12-24
+R2,Quét mắt và chuyền bóng,"Jordet và cộng sự, 2020",PMC,https://pmc.ncbi.nlm.nih.gov/articles/PMC7573254/,2020,,nghiên cứu,cao,"27 cầu thủ Ngoại hạng Anh, gần 10.000 lần có bóng; quét nhiều hơn, chuyền chính xác hơn một chút","Tương quan, hiệu ứng nhỏ",đã đọc,2026-12-24
+R3,Thời gian phản xạ,Bài về thời gian phản xạ,Scientific American,,,,báo khoa học,trung bình,"Khoảng 0,15 đến 0,3 giây",Dùng lại từ hồ sơ video Van Persie,đọc trước đó,2026-12-24
+L1,"Kích thước sân, khung thành, xà ngang",Laws of the Game,IFAB,https://www.theifab.com/laws/latest/the-field-of-play/,,,luật,cao,"7,32 x 2,44 m; cột và xà dày tối đa 12 cm",,kiến thức luật; chưa mở lại trang,2026-12-24
+M1,Số đo từ footage,"camera.py, ball2d.py, geo.py",tự đo,,,2014-06-28,đo từ hình,trung bình,"Vị trí người và bóng, tốc độ, thời gian",Hình truyền hình 25 hình/giây; có thể lệch vài chục phân,đã đo,2026-12-24
+M2,Mô hình đường bay,model.py,tự tính,,,,mô hình,trung bình,"Đỉnh, độ cao qua Muslera, 1 độ, khe hở nửa độ",Lực nâng hiệu chỉnh; tầm với là giả định,đã tính,2026-12-24

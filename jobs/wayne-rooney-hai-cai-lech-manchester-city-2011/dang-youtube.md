@@ -47,3 +47,9 @@ Tư liệu trận đấu: Premier League, bản quyền thuộc đơn vị giữ
 ```
 Wayne Rooney, Rooney ngả bàn đèn, Rooney Man City 2011, Manchester derby, Manchester United, giải phẫu bàn thắng, vật lý bóng đá, phân tích bàn thắng, xe đạp chổng ngược, Nani
 ```
+
+## Bình luận ghim
+
+```
+Joe Hart bảo bóng trúng ống chân, Rooney thì không chịu. Xem lại khung hình ở 5:23 rồi cho biết: bạn tin Gã Shrek hay tin Joe Hart?
+```

@@ -1,0 +1,12 @@
+source_id,claim_or_question,source_title,publisher,url,published_or_updated_at,event_date,source_type,reliability,what_it_supports,limitations,claim_status,checked_at
+V1,Diễn biến nhìn thấy trên hình,Footage người dùng đặt vào assets/,FIFA,,,2018-06-26,footage,cao,"Thứ tự chạm bóng, chân nào, cú xoạc, đường bóng",Giấy phép chưa rõ; 1280x720,đã xem từng khung,2026-12-24
+M1,"Khoảng cách, tốc độ, góc, thời gian","research/camera.py, flight.py, runners.py, shot.py, model.py, extra.py",tự đo và tính,,,2018-06-26,đo đạc và mô hình,khá,Các con số trong lời,"Có thể lệch vài chục phân, vài km/h","ước tính, đã nói trong video",2026-12-24
+M2,Thời gian rơi tự do,t = căn(2h/g),tự tính,,,,tính,cao,"21 m; 0,46 m; 1 m; 0,44 m",Bỏ qua sức cản không khí,đúng theo công thức,2026-12-24
+P1,"Xung lượng, muốn đổi hướng phải hãm hướng cũ",Cơ học Newton,kiến thức phổ thông,,,,nguyên lý,cao,Lực nhân thời gian bằng độ đổi động lượng,,đúng,2026-12-24
+P2,Vận tốc tương đối,Cơ học Newton,kiến thức phổ thông,,,,nguyên lý,cao,Trừ vectơ vận tốc; đồng xu trên tàu; gậy tiếp sức,,đúng,2026-12-24
+L1,"Kích thước vạch, khung thành, việt vị",Laws of the Game,IFAB,,,,luật,cao,"16,5 m; 7,32 m; vạch việt vị",,đúng,2026-12-24
+T1,Mô tả bàn thắng,"Messi finds perfect control, touch, finish",FIFA,https://inside.fifa.com/en/news/messi-finds-perfect-control-touch-finish,,2018-06-26,bài viết,cao,Đường chuyền 35 m; đùi rồi mu bàn chân trái; sáu sải chân; Uzoho cao 6 ft 5; lời khen của Kempes; phải thắng; hỏng phạt đền trước Iceland; sáu trận World Cup không ghi bàn,,đã đọc,2026-12-24
+T2,"Ngày, sân, tỉ số, dứt điểm chân phải",Nigeria v Argentina,ESPN/AP,https://www.espn.com/soccer/report/_/gameId/498163,,2018-06-26,tường thuật,cao,Bối cảnh trận đấu,,đã đọc,2026-12-24
+T3,Bàn thứ 100 của giải,Lionel Messi scores 100th goal of Russia World Cup,Africanews,https://www.africanews.com/2018/06/27/lionel-messi-scores-100th-goal-of-russia-world-cup,2018-06-27,2018-06-26,tin,khá,Phút 14,Không dùng chi tiết bàn thứ 100 trong lời,đã đọc,2026-12-24
+T4,Biệt danh La Pulga,What La Pulga means,Sports Illustrated,https://si.com/soccer/lionel-messi-nickname-what-la-pulga-means-how-he-got-it,,,bài viết,khá,Con bọ chét; được gọi từ nhỏ vì nhỏ con,,đã đọc,2026-12-24
+P3,Thời gian phản ứng của thủ môn,ECSS abstract,Đại học Liège,https://orbi.uliege.be/bitstream/2268/342347/1/ECSS_Abstract_Submitted.pdf,,,nghiên cứu,khá,200 đến 330 phần nghìn giây,Bản tóm tắt hội nghị,đã đọc,2026-12-24
