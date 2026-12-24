@@ -1,0 +1,1 @@
+npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --resolveJsonModule --esModuleInterop --skipLibCheck --strict --noUnusedLocals --lib es2022,dom jobs/luka-modric-sut-xa-argentina-2018/remotion/index.ts | grep luka-modric-sut-xa-argentina-2018

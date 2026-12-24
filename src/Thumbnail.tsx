@@ -17,7 +17,7 @@ export type ThumbnailProps = {
   /** Màu nền sau nhân vật: [giữa, giữa chừng, rìa]. */
   tint?: [string, string, string];
   /** Cảnh thật có vẽ chiến thuật. `path` và `marks` tính bằng pixel của khung hình này. */
-  scene: Shot & { path?: P2[]; /** Đường phụ màu đỏ cam, ví dụ hướng ban đầu của bóng. */ path2?: P2[]; marks?: { p: P2; r?: number; color: string; label?: string; labelTo?: P2 }[] };
+  scene: Shot & { path?: P2[]; /** Đường phụ màu đỏ cam, ví dụ hướng ban đầu của bóng. */ path2?: P2[]; marks?: { p: P2; r?: number; color: string; label?: string; labelTo?: P2 }[]; /** Khoảng nền mờ dần sang phải (pixel trên thumbnail), mặc định 720–990. Nới ra khi khung thành nằm xa bên phải. */ fade?: P2; /** Số pixel dải đen ở mép trên footage cần cắt bỏ, mặc định 0. */ cropTop?: number };
   /** Ảnh PNG đã tách nền trong public/jobs/<slug>/thumb/, đặt theo pixel trên thumbnail. */
   hero?: { file: string; left: number; top: number; width: number };
   /** Nhân vật phụ mờ ở mép phải; `from` là chỗ ảnh bắt đầu hiện (pixel trên thumbnail). */
@@ -39,7 +39,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ slug, clip = 'clip', line1
   return <AbsoluteFill style={{ background: tint[2] }}>
     <AbsoluteFill style={{ background: `radial-gradient(circle at 74% 45%, ${tint[0]} 0, ${tint[1]} 45%, ${tint[2]} 100%)` }} />
     {second && <Img src={frame(second.frame)} style={{ ...place(second), filter: 'brightness(.8) saturate(.85) contrast(1.12)', maskImage: `linear-gradient(90deg, transparent ${fadeIn}px, #000 ${fadeIn + 123}px)` }} />}
-    <AbsoluteFill style={{ maskImage: 'linear-gradient(90deg, #000 720px, transparent 990px)' }}><Img src={frame(scene.frame)} style={{ ...place(scene), filter: 'brightness(.66) saturate(.95) contrast(1.12)' }} /></AbsoluteFill>
+    <AbsoluteFill style={{ maskImage: `linear-gradient(90deg, #000 ${scene.fade?.[0] ?? 720}px, transparent ${scene.fade?.[1] ?? 990}px)` }}><Img src={frame(scene.frame)} style={{ ...place(scene), clipPath: scene.cropTop ? `inset(${scene.cropTop * scene.zoom}px 0 0 0)` : undefined, filter: 'brightness(.66) saturate(.95) contrast(1.12)' }} /></AbsoluteFill>
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(5,8,6,.94) 0, rgba(5,8,6,.82) 27%, rgba(5,8,6,0) 52%)', maskImage: 'linear-gradient(90deg, #000 45%, transparent 72%)' }} />
     <Layer>
       {scene.marks?.map((m, i) => { const [x, y] = on(m.p), r = m.r ?? 66; return <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.42} fill={m.color} fillOpacity={0.28} stroke={m.color} strokeWidth={9} />; })}

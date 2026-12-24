@@ -60,7 +60,6 @@ write('remotion/kit.tsx', sub(read('remotion/kit.tsx'), [
   [/'Tư liệu trận đấu[^']*'/, "''"], // người dùng không muốn dòng ghi tư liệu trên hình
   ["import ds from './desciglio.json';\n", ''], ['export const DS = ds as unknown as P2[];\n', ''], [', dáng De Sciglio ở khung 357', ''],
   ['/** Mỗi màu một vai: vàng = chân trái, xanh = chân phải, đỏ cam = lực từ mặt đất. */', '/** Mỗi màu một vai suốt video; ghi vai của từng màu vào 01-brief.md. */'],
-  [" : 'Tư liệu trận đấu: UEFA')}", " : '')}"], // không in dòng nguồn footage lên video
   ['/ 12`', '/ 3`'], // số lớp giải phẫu, sửa theo video
   ['type Out =', 'const KEYS = Object.keys(outline).map(Number), FIRST = Math.min(...KEYS), LAST = Math.max(...KEYS); // khoảng khung hình có đường bao\ntype Out ='],
 ]).replaceAll('330, 367', 'FIRST, LAST'));
